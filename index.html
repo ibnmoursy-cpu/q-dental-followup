@@ -384,8 +384,36 @@
       color: #FFFFFF;
       border-bottom: 2px solid var(--accent-color) !important;
     }
+    /* ===== v3 ===== */
+    .day-chips { display:flex; gap:8px; overflow-x:auto; padding:2px 2px 12px; margin-bottom:6px; -webkit-overflow-scrolling:touch; }
+    .day-chip { flex:0 0 auto; min-width:84px; background:#fff; border:1px solid var(--border-subtle); border-radius:14px; padding:8px 10px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:1px; font-family:inherit; position:relative; }
+    .day-chip .dc-top { font-weight:700; font-size:.85rem; color:var(--text-main); }
+    .day-chip .dc-sub { font-size:.68rem; color:var(--text-muted); }
+    .day-chip .dc-count { margin-top:3px; min-width:26px; height:22px; line-height:22px; border-radius:11px; font-size:.78rem; font-weight:700; background:var(--gold-soft); color:var(--accent-text); font-family:'JetBrains Mono',monospace; }
+    .day-chip.active { background:var(--primary-color); border-color:var(--accent-color); }
+    .day-chip.active .dc-top { color:#F4E4B0; } .day-chip.active .dc-sub { color:#D4D4D8; }
+    .day-chip.active .dc-count { background:var(--accent-color); color:#111; }
+    .res-btn { border:1px solid var(--border-subtle); background:#fff; font-weight:600; font-size:.82rem; min-height:38px; }
+    .res-confirmed { color:#15803D; border-color:#86EFAC; } .res-noanswer { color:#B45309; border-color:#FCD34D; } .res-postponed { color:#3F3F46; }
+    .cr-opt { flex:1; margin:0; } .cr-opt input { display:none; }
+    .cr-opt span { display:block; text-align:center; padding:9px 2px; border:1px solid var(--border-subtle); border-radius:12px; font-weight:600; font-size:.85rem; cursor:pointer; }
+    .cr-opt input:checked + span { background:var(--primary-color); color:#F4E4B0; border-color:var(--accent-color); }
+    #lock-screen { position:fixed; inset:0; z-index:5000; background:#111; color:#fff; display:none; align-items:center; justify-content:center; overflow-y:auto; }
+    #lock-screen.active { display:flex; }
+    .lock-inner { width:100%; max-width:340px; padding:18px; text-align:center; }
+    .lock-logo { width:72px; height:72px; border-radius:18px; border:1px solid var(--accent-color); margin-bottom:6px; }
+    .lock-brand { color:var(--accent-color); font-weight:700; font-size:.9rem; margin-bottom:10px; }
+    .lock-title { font-size:1.2rem; font-weight:700; margin:0 0 4px; } .lock-sub { color:#A1A1AA; font-size:.8rem; margin-bottom:10px; }
+    .pin-dots { display:flex; gap:12px; justify-content:center; height:22px; margin-bottom:4px; }
+    .pin-dot { width:14px; height:14px; border-radius:50%; border:1.5px solid var(--accent-color); } .pin-dot.on { background:var(--accent-color); }
+    .lock-error { color:#FCA5A5; font-size:.8rem; min-height:22px; }
+    .pin-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:6px auto 10px; }
+    .pin-key { height:58px; border-radius:16px; border:1px solid #3F3F46; background:#1F1F23; color:#F4E4B0; font-size:1.4rem; font-family:'JetBrains Mono',monospace; }
+    .pin-key:active { background:#2c2c31; }
+    .lock-ok { width:100%; background:var(--accent-color); color:#111; font-weight:700; border-radius:14px; padding:10px; } .lock-ok:disabled { opacity:.35; }
+    .lock-links { margin-top:12px; font-size:.8rem; } .lock-links a { color:#A1A1AA; margin:0 8px; }
   </style>
-<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=3">
   <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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">
   <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
   <meta name="theme-color" content="#1b1a18">
@@ -434,8 +462,20 @@
         <i class="bi bi-grid-fill me-1.5 ml-1.5 text-gold-deep"></i>
         مؤشرات المتابعة وعيادة الأسنان
       </h6>
+      <div id="backup-reminder" class="alert mb-3 rounded-4" style="display:none; background:#FBF6E8; border:1px solid #D4AF37; color:#111;">
+        <div class="d-flex align-items-center gap-2"><i class="bi bi-shield-exclamation fs-4 text-gold-deep"></i>
+          <div class="flex-fill small fw-semibold br-text"></div>
+          <button class="btn btn-black-gold btn-sm rounded-3" onclick="exportJSONBackup()">نسخة الآن</button></div>
+      </div>
       <div class="row g-3">
-        
+        <div class="col-12">
+          <div class="card stat-card stat-card-obsidian rounded-4 p-3 shadow-sm" onclick="openFollowupDay(0)">
+                        <div class="d-flex justify-content-between align-items-center">
+              <div><span class="text-gold-bright fw-bold small">متابعات النهارده</span></div>
+              <h3 id="stat-today-patients" class="fw-bold text-gold-bright font-monospace mb-0">0</h3>
+            </div>
+          </div>
+        </div>
         <!-- Counter Cards -->
         <div class="col-6 col-md-3">
           <div class="card stat-card rounded-4 p-3 shadow-sm bg-white h-100" onclick="switchFilterAndNavigate('all')">
@@ -446,7 +486,7 @@
         </div>
 
         <div class="col-6 col-md-3">
-          <div class="card stat-card rounded-4 p-3 shadow-sm bg-white border-gold h-100" onclick="switchFilterAndNavigate('tomorrow')">
+          <div class="card stat-card rounded-4 p-3 shadow-sm bg-white border-gold h-100" onclick="openFollowupDay(1)">
             <i class="bi bi-calendar-event-fill stat-icon text-gold-bright"></i>
             <span class="text-gold-deep small fw-bold">مواعيد الغد</span>
             <h3 id="stat-tomorrow-patients" class="fw-bold text-gold-deep font-monospace mt-2 mb-0">0</h3>
@@ -454,7 +494,7 @@
         </div>
 
         <div class="col-6 col-md-3">
-          <div class="card stat-card rounded-4 p-3 shadow-sm bg-white h-100" onclick="switchFilterAndNavigate('after-tomorrow')">
+          <div class="card stat-card rounded-4 p-3 shadow-sm bg-white h-100" onclick="openFollowupDay(2)">
             <i class="bi bi-calendar-plus-fill stat-icon text-dark"></i>
             <span class="text-dark small fw-semibold">مواعيد بعد غد</span>
             <h3 id="stat-after-tomorrow-patients" class="fw-bold text-dark font-monospace mt-2 mb-0">0</h3>
@@ -462,9 +502,9 @@
         </div>
 
         <div class="col-6 col-md-3">
-          <div class="card stat-card rounded-4 p-3 shadow-sm bg-white h-100" onclick="switchFilterAndNavigate('third-day')">
+          <div class="card stat-card rounded-4 p-3 shadow-sm bg-white h-100" onclick="openFollowupDay('week')">
             <i class="bi bi-calendar3 stat-icon text-gold-deep"></i>
-            <span class="text-muted small fw-semibold">مواعيد اليوم الثالث</span>
+            <span class="text-muted small fw-semibold">متابعات الأسبوع (7 أيام)</span>
             <h3 id="stat-third-day-patients" class="fw-bold text-dark font-monospace mt-2 mb-0">0</h3>
           </div>
         </div>
@@ -540,22 +580,19 @@
       </div>
     </section>
 
-    <!-- 3. مواعيد الغد (TOMORROW VIEW) -->
+    <!-- 3. المتابعات (WEEK AHEAD VIEW) -->
     <section id="view-tomorrow" class="app-view">
-      <div class="p-3.5 rounded-4 shadow-sm mb-4" style="background: linear-gradient(135deg, #111111 0%, #1F1F23 100%); border: 1px solid var(--accent-color); color: #FFFFFF;">
+      <div class="p-3 rounded-4 shadow-sm mb-3" style="background: linear-gradient(135deg, #111111 0%, #1F1F23 100%); border: 1px solid var(--accent-color); color: #FFFFFF;">
         <div class="d-flex justify-content-between align-items-center">
           <div>
-            <h5 class="fw-bold mb-1 text-gold-bright">مواعيد الغد</h5>
-            <p class="small mb-0" style="color: #D4D4D8;">المرضى الذين موعدهم القادم غداً لإرسال التذكيرات</p>
+            <h5 class="fw-bold mb-1 text-gold-bright">المتابعات</h5>
+            <p class="small mb-0" style="color: #D4D4D8;">اختار اليوم وأكّد مع المرضى قبل الميعاد</p>
           </div>
-          <i class="bi bi-calendar-check fs-1 text-gold-bright opacity-75"></i>
+          <i class="bi bi-calendar-week fs-1 text-gold-bright opacity-75"></i>
         </div>
       </div>
-
-      <!-- Search inside Tomorrow -->
-      <div id="tomorrow-cards-list">
-        <!-- Rendered dynamically -->
-      </div>
+      <div class="day-chips" id="day-chips"></div>
+      <div id="tomorrow-cards-list"></div>
     </section>
 
     <!-- 4. المتأخرون (OVERDUE VIEW) -->
@@ -609,12 +646,59 @@
         </div>
       </div>
 
+      <div class="card rounded-4 border-subtle shadow-sm bg-white p-3.5 mb-4">
+        <h6 class="fw-bold mb-2 text-secondary small"><i class="bi bi-lock-fill text-gold-deep"></i> حماية التطبيق</h6>
+        <p class="small text-muted mb-2" id="pin-status"></p>
+        <div class="d-grid gap-2">
+          <button class="btn btn-black-gold rounded-3" onclick="changePin()"><i class="bi bi-key-fill me-2 ml-2"></i> تغيير كود PIN</button>
+          <button class="btn btn-outline-black rounded-3" onclick="lockNow()"><i class="bi bi-lock me-2 ml-2"></i> قفل التطبيق الآن</button>
+        </div>
+      </div>
+
+      <div class="card rounded-4 border-subtle shadow-sm bg-white p-3.5 mb-4">
+        <h6 class="fw-bold mb-3 text-secondary small"><i class="bi bi-whatsapp text-success"></i> رسالة الواتساب</h6>
+        <label class="form-label small fw-bold text-secondary">اسم العيادة</label>
+        <input id="set-clinic" class="form-control rounded-3 mb-2">
+        <label class="form-label small fw-bold text-secondary">الفرع</label>
+        <input id="set-branch" class="form-control rounded-3 mb-2" placeholder="اختياري">
+        <label class="form-label small fw-bold text-secondary">العنوان / الموقع</label>
+        <input id="set-address" class="form-control rounded-3 mb-2">
+        <label class="form-label small fw-bold text-secondary">رسالة التأكيد</label>
+        <textarea id="set-tpl" class="form-control rounded-3 mb-1" rows="6"></textarea>
+        <div class="d-flex flex-wrap gap-1 mb-3">
+          <button type="button" class="btn btn-gold-soft btn-sm rounded-pill" onclick="insertPlaceholder('set-tpl','{الاسم}')">الاسم</button>
+          <button type="button" class="btn btn-gold-soft btn-sm rounded-pill" onclick="insertPlaceholder('set-tpl','{اليوم}')">اليوم</button>
+          <button type="button" class="btn btn-gold-soft btn-sm rounded-pill" onclick="insertPlaceholder('set-tpl','{التاريخ}')">التاريخ</button>
+          <button type="button" class="btn btn-gold-soft btn-sm rounded-pill" onclick="insertPlaceholder('set-tpl','{الساعة}')">الساعة</button>
+          <button type="button" class="btn btn-gold-soft btn-sm rounded-pill" onclick="insertPlaceholder('set-tpl','{العيادة}')">العيادة</button>
+          <button type="button" class="btn btn-gold-soft btn-sm rounded-pill" onclick="insertPlaceholder('set-tpl','{الفرع}')">الفرع</button>
+          <button type="button" class="btn btn-gold-soft btn-sm rounded-pill" onclick="insertPlaceholder('set-tpl','{العنوان}')">العنوان</button>
+        </div>
+        <label class="form-label small fw-bold text-secondary">رسالة المتأخرين</label>
+        <textarea id="set-tpl-late" class="form-control rounded-3 mb-3" rows="4"></textarea>
+        <div class="small fw-bold text-secondary mb-1">معاينة (رسالة التأكيد)</div>
+        <div id="set-preview" class="p-3 rounded-3 small mb-3" style="background:#E7F8EE; white-space:pre-wrap;"></div>
+        <div class="d-grid gap-2">
+          <button class="btn btn-black-gold rounded-3" onclick="saveSettingsForm()">حفظ الرسالة</button>
+          <button class="btn btn-outline-black btn-sm rounded-3" onclick="resetSettingsForm()">الرجوع للرسالة الأصلية</button>
+        </div>
+      </div>
+
+      <div class="card rounded-4 border-subtle shadow-sm bg-white p-3.5 mb-4">
+        <h6 class="fw-bold mb-2 text-secondary small"><i class="bi bi-arrow-repeat text-gold-deep"></i> النسخ الاحتياطي والتحديث</h6>
+        <p class="small text-muted mb-2" id="backup-last-info"></p>
+        <button class="btn btn-outline-black rounded-3 w-100" onclick="refreshApp()"><i class="bi bi-arrow-clockwise me-2 ml-2"></i> تحديث التطبيق لآخر نسخة <span class="text-muted" id="app-version"></span></button>
+      </div>
+
       <!-- Danger/Demonstration Actions -->
       <div class="card rounded-4 border-subtle shadow-sm bg-white p-3.5 mb-4">
         <h6 class="fw-bold mb-3 text-danger small"><i class="bi bi-fire"></i> إجراءات التحكم والتهيئة</h6>
         <div class="d-grid gap-2">
           <button class="btn btn-outline-black rounded-3" onclick="triggerSeedMockData()">
             <i class="bi bi-cloud-arrow-down me-2 ml-2 text-gold-deep"></i> تحميل بيانات تجريبية (ديمو العيادة)
+          </button>
+          <button class="btn btn-outline-black rounded-3" onclick="clearDemoPatients()">
+            <i class="bi bi-eraser me-2 ml-2 text-gold-deep"></i> مسح المرضى التجريبيين فقط
           </button>
           <button class="btn btn-outline-danger rounded-3" onclick="clearSystemData()">
             <i class="bi bi-trash-fill me-2 ml-2"></i> مسح جميع بيانات العيادة بالكامل
@@ -677,6 +761,14 @@
         </div>
       </div>
 
+      <div class="card rounded-4 border-subtle shadow-sm p-3.5 bg-white mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-bold mb-0 text-dark"><i class="bi bi-telephone-inbound text-gold-deep me-1.5 ml-1.5"></i> سجل التواصل</h6>
+          <button class="btn btn-black-gold btn-sm rounded-3" id="profile-result-btn"><i class="bi bi-plus-circle me-1 ml-1"></i> نتيجة اتصال / ملاحظة</button>
+        </div>
+        <div id="profile-contact-log"></div>
+      </div>
+
       <!-- Core Metrics Section -->
       <div class="row g-3 mb-4">
         <div class="col-6">
@@ -723,8 +815,8 @@
       المرضى
     </button>
     <button class="bottom-nav-item" onclick="switchNavTab('tomorrow', this)">
-      <i class="bi bi-calendar-check-fill"></i>
-      الغد
+      <i class="bi bi-calendar-week-fill"></i>
+      المتابعات
     </button>
     <button class="bottom-nav-item" onclick="switchNavTab('overdue', this)">
       <i class="bi bi-exclamation-triangle-fill"></i>
@@ -773,6 +865,10 @@
                   <label for="form-next-visit" class="form-label small fw-bold text-secondary">الموعد القادم (+28 يوم)</label>
                   <input type="date" id="form-next-visit" class="form-control rounded-3 font-monospace">
                 </div>
+              </div>
+              <div class="mt-2">
+                <label for="form-next-time" class="form-label small fw-bold text-secondary">ساعة الموعد (اختياري)</label>
+                <input type="time" id="form-next-time" class="form-control rounded-3 font-monospace">
               </div>
               <span class="x-small text-muted mt-1 d-block font-monospace">تلقائياً يقوم النظام بإضافة 28 يوماً للحفاظ على يوم الموعد.</span>
             </div>
@@ -894,6 +990,52 @@
     </div>
   </div>
 
+  <div class="modal fade" id="callResultModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-subtle shadow-lg">
+        <div class="modal-header modal-header-luxury rounded-top-4 py-3">
+          <h5 class="modal-title fw-bold">نتيجة الاتصال</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="call-result-form">
+            <input type="hidden" id="cr-patient-id">
+            <div class="fw-bold mb-3" id="cr-patient-name"></div>
+            <div class="d-flex gap-2 mb-3 cr-options" onchange="crToggle()">
+              <label class="cr-opt"><input type="radio" name="cr-result" value="confirmed"><span>مؤكد</span></label>
+              <label class="cr-opt"><input type="radio" name="cr-result" value="noanswer"><span>مردش</span></label>
+              <label class="cr-opt"><input type="radio" name="cr-result" value="postponed"><span>اتأجل</span></label>
+              <label class="cr-opt"><input type="radio" name="cr-result" value="note"><span>ملاحظة</span></label>
+            </div>
+            <div id="cr-postpone-box" class="mb-3" style="display:none;">
+              <div class="row g-2">
+                <div class="col-7"><label class="form-label small fw-bold text-secondary">الموعد الجديد</label><input type="date" id="cr-date" class="form-control rounded-3 font-monospace"></div>
+                <div class="col-5"><label class="form-label small fw-bold text-secondary">الساعة</label><input type="time" id="cr-time" class="form-control rounded-3 font-monospace"></div>
+              </div>
+            </div>
+            <div class="mb-3"><label class="form-label small fw-bold text-secondary">اتكلمنا مع (اختياري)</label><input id="cr-spoke" class="form-control rounded-3" placeholder="المريض / والدته / ..."></div>
+            <div class="mb-3"><label class="form-label small fw-bold text-secondary">ملاحظة</label><textarea id="cr-note" class="form-control rounded-3" rows="2"></textarea></div>
+            <div class="d-grid"><button type="submit" class="btn btn-black-gold rounded-3 py-2.5 fw-bold">حفظ</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lock-screen" class="active">
+    <div class="lock-inner">
+      <img id="lock-logo" alt="" class="lock-logo">
+      <div class="lock-brand" dir="ltr">Class Dent Follow Up</div>
+      <h2 id="lock-title" class="lock-title"></h2>
+      <p id="lock-sub" class="lock-sub"></p>
+      <div id="lock-dots" class="pin-dots" dir="ltr"></div>
+      <div id="lock-error" class="lock-error"></div>
+      <div id="lock-pad" class="pin-pad" dir="ltr"></div>
+      <button id="lock-ok" class="btn lock-ok" onclick="pinSubmit()" disabled>تأكيد</button>
+      <div class="lock-links"><a id="lock-forgot" href="#" onclick="pinForgot();return false;">نسيت الكود؟</a> <a id="lock-cancel" href="#" onclick="pinCancel();return false;">إلغاء</a></div>
+    </div>
+  </div>
+
   <!-- Bootstrap JS Bundle with Popper -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -942,7 +1084,7 @@
       updateSystemTimeHeader();
 
       // 3. Seed mock data if localStorage is completely unused
-      seedDemoDataOnFirstRun();
+      // v3: no demo data on first run (each call-center phone starts empty)
 
       // 4. Fetch state
       loadStateFromLocalStorage();
@@ -961,7 +1103,7 @@
     function updateSystemTimeHeader() {
       const today = new Date();
       const options = { weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric' };
-      document.getElementById('current-system-date').textContent = today.toLocaleDateString('ar-SA', options);
+      document.getElementById('current-system-date').textContent = today.toLocaleDateString('ar-EG', options);
     }
 
     // Loader from Storage
@@ -1128,6 +1270,7 @@
 
       const pills = [
         { label: 'الكل', key: 'all' },
+        { label: 'اليوم', key: 'today' },
         { label: 'الغد', key: 'tomorrow' },
         { label: 'بعد غد', key: 'after-tomorrow' },
         { label: 'اليوم الثالث', key: 'third-day' },
@@ -1229,6 +1372,7 @@
 
         // Pill filter condition
         if (activeFilter === 'all') return true;
+        if (activeFilter === 'today') return getDaysDiff(p.nextVisit, today) === 0;
         if (activeFilter === 'tomorrow') return getDaysDiff(p.nextVisit, today) === 1;
         if (activeFilter === 'after-tomorrow') return getDaysDiff(p.nextVisit, today) === 2;
         if (activeFilter === 'third-day') return getDaysDiff(p.nextVisit, today) === 3;
@@ -1301,12 +1445,12 @@
             <!-- Actions Panel -->
             <div class="row row-cols-3 g-2">
               <div class="col">
-                <a href="https://wa.me/${cleanPhone}" target="_blank" class="btn whatsapp-btn btn-sm w-100 rounded-3 text-white fw-bold">
+                <a href="${esc(waLink(p))}" onclick="logContact('${p.id}','whatsapp')" target="_blank" class="btn whatsapp-btn btn-sm w-100 rounded-3 text-white fw-bold">
                   <i class="bi bi-whatsapp me-1 ml-1"></i> واتساب
                 </a>
               </div>
               <div class="col">
-                <a href="tel:${cleanPhone}" class="btn btn-outline-black btn-sm w-100 rounded-3">
+                <a href="tel:${cleanPhone}" onclick="logContact('${p.id}','call')" class="btn btn-outline-black btn-sm w-100 rounded-3">
                   <i class="bi bi-telephone-fill me-1 ml-1" style="transform: scaleX(-1);"></i> اتصال
                 </a>
               </div>
@@ -1423,10 +1567,10 @@
             </div>
             
             <div class="d-flex gap-2">
-              <a href="https://wa.me/${cleanPhone}" target="_blank" class="btn whatsapp-btn btn-sm flex-fill rounded-3 text-white fw-bold">
+              <a href="${esc(waLink(p))}" onclick="logContact('${p.id}','whatsapp')" target="_blank" class="btn whatsapp-btn btn-sm flex-fill rounded-3 text-white fw-bold">
                 <i class="bi bi-whatsapp me-1 ml-1"></i> تذكير عاجل
               </a>
-              <a href="tel:${cleanPhone}" class="btn btn-outline-danger btn-sm flex-fill rounded-3 fw-semibold">
+              <a href="tel:${cleanPhone}" onclick="logContact('${p.id}','call')" class="btn btn-outline-danger btn-sm flex-fill rounded-3 fw-semibold">
                 <i class="bi bi-telephone-fill me-1 ml-1" style="transform: scaleX(-1);"></i> اتصال
               </a>
               <button onclick="openRegisterAttendanceModal('${p.id}')" class="btn btn-black-gold btn-sm px-3 rounded-3">
@@ -1471,6 +1615,7 @@
       const status = document.getElementById('form-status').value;
       const lastVisit = document.getElementById('form-last-visit').value;
       const nextVisit = document.getElementById('form-next-visit').value;
+      const nextTime = document.getElementById('form-next-time').value;
 
       // Basic protection for duplicates
       const isDuplicateFile = patientsState.some(p => p.fileNumber === fileNumber && p.id !== patientId);
@@ -1505,6 +1650,7 @@
             status,
             lastVisit,
             nextVisit,
+            nextTime,
             visits: oldVisits
           };
           
@@ -1521,6 +1667,7 @@
           status,
           lastVisit,
           nextVisit,
+          nextTime,
           visits: lastVisit ? [{
             id: `v-${Date.now()}`,
             visitDate: lastVisit,
@@ -1547,6 +1694,7 @@
       document.getElementById('form-status').value = p.status;
       document.getElementById('form-last-visit').value = p.lastVisit || '';
       document.getElementById('form-next-visit').value = p.nextVisit || '';
+      document.getElementById('form-next-time').value = p.nextTime || '';
 
       document.getElementById('patientModalLabel').textContent = 'تعديل ملف ومواعيد المريض';
       patientModal.show();
@@ -1789,6 +1937,7 @@
         'الحالة': p.status,
         'تاريخ آخر زيارة': p.lastVisit,
         'تاريخ الموعد القادم': p.nextVisit,
+        'ساعة الموعد': p.nextTime || '',
         'ملاحظات طبية واحتياطات': p.notes || ''
       }));
 
@@ -1883,6 +2032,7 @@
               fullName: fullName.trim(),
               mobileNumber: mobile.trim(),
               notes: notes.trim(),
+              nextTime: String(rp['ساعة الموعد'] || ''),
               status: status.trim(),
               lastVisit: lastVisit,
               nextVisit: nextVisit || (lastVisit ? add28Days(lastVisit) : ''),
@@ -2178,6 +2328,492 @@
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(mockData));
     }
+  </script>
+  <script>
+// ===== v3 additions: week view, PIN lock, WhatsApp template, call results, backup reminder =====
+const APP_VERSION = '3';
+const SETTINGS_KEY = 'CLASS_DENT_SETTINGS';
+const PIN_KEY = 'CLASS_DENT_PIN';
+const BACKUP_KEY = 'CLASS_DENT_LAST_BACKUP';
+const PIN_FAIL_KEY = 'CLASS_DENT_PIN_FAIL';
+
+const DEFAULT_SETTINGS = {
+  clinic: 'Class Dent',
+  branch: '',
+  address: 'شارع الملك فيصل - محطة المساحة - أعلى مستشفى الجابري',
+  tpl: 'السلام عليكم يا {الاسم} 🌷\nمعاك الكول سنتر من {العيادة} {الفرع}.\nبنفكرك بميعاد متابعتك يوم {اليوم} {التاريخ} الساعة {الساعة}.\nالعنوان: {العنوان}\nياريت تأكد لنا الحضور بالرد على الرسالة دي 🙏',
+  tplLate: 'السلام عليكم يا {الاسم} 🌷\nمعاك الكول سنتر من {العيادة} {الفرع}.\nميعاد متابعتك فات وحابين نحجزلك ميعاد جديد، إمتى يناسبك؟\nالعنوان: {العنوان}'
+};
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ---------- date helpers (local, no UTC drift) ----------
+function parseLocal(str) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(str || '');
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+}
+function fmtLocal(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function offsetDateStr(n) {
+  const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return fmtLocal(d);
+}
+function daysFromToday(str) {
+  const d = parseLocal(str); if (!d) return null;
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  return Math.round((d - t) / 86400000);
+}
+function fmtDMY(str) {
+  const d = parseLocal(str); if (!d) return '';
+  return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+}
+function fmtTime(t) {
+  if (!t) return '';
+  const m = /^(\d{1,2}):(\d{2})/.exec(t); if (!m) return t;
+  const h = +m[1];
+  return (h % 12 || 12) + ':' + m[2] + ' ' + (h >= 12 ? 'م' : 'ص');
+}
+function fmtStamp(iso) {
+  try { return new Date(iso).toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); }
+  catch (e) { return ''; }
+}
+
+// ---------- phone cleaning (Egypt first, Saudi kept for old data) ----------
+function cleanPhoneDigits(phone) {
+  if (!phone) return '';
+  let c = String(phone).replace(/\D/g, '');
+  if (c.startsWith('00')) c = c.substring(2);
+  if (c.startsWith('01') && c.length === 11) return '20' + c.substring(1);
+  if (/^1[0125]\d{8}$/.test(c)) return '20' + c;
+  if (c.startsWith('05') && c.length === 10) return '966' + c.substring(1);
+  if (c.startsWith('5') && c.length === 9) return '966' + c;
+  return c;
+}
+
+// ---------- settings + WhatsApp message ----------
+function getSettings() {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch (e) {}
+  return Object.assign({}, DEFAULT_SETTINGS, s);
+}
+function buildMessage(p, late) {
+  const s = getSettings();
+  let tpl = late ? s.tplLate : s.tpl;
+  const nd = p.nextVisit || '';
+  if (!p.nextTime) tpl = tpl.replace(/\s*الساعة\s*\{الساعة\}/g, '').replace(/\{الساعة\}/g, '');
+  const vars = {
+    'الاسم': p.fullName || '',
+    'العيادة': s.clinic || '',
+    'الفرع': s.branch || '',
+    'العنوان': s.address || '',
+    'اليوم': nd ? getArabicWeekday(nd) : '',
+    'التاريخ': nd ? fmtDMY(nd) : '',
+    'الساعة': fmtTime(p.nextTime)
+  };
+  let out = tpl.replace(/\{([^}]+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  return out.replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+([.،:])/g, '$1').replace(/[ \t]+\n/g, '\n').replace(/[ \t]+$/gm, '').trim();
+}
+function waLink(p) {
+  const late = p.nextVisit && daysFromToday(p.nextVisit) < 0;
+  return 'https://wa.me/' + cleanPhoneDigits(p.mobileNumber) + '?text=' + encodeURIComponent(buildMessage(p, late));
+}
+
+// ---------- contact log ----------
+const RESULT_LABELS = {
+  confirmed: { label: 'مؤكد', status: 'أكد الموعد', icon: 'bi-check-circle-fill', cls: 'text-success' },
+  noanswer: { label: 'مردش', status: 'لم يرد', icon: 'bi-telephone-x-fill', cls: 'text-warning' },
+  postponed: { label: 'اتأجل', status: 'أجل الموعد', icon: 'bi-calendar2-x-fill', cls: 'text-secondary' },
+  note: { label: 'ملاحظة', status: null, icon: 'bi-chat-left-text-fill', cls: 'text-dark' },
+  whatsapp: { label: 'فتح واتساب', status: null, icon: 'bi-whatsapp', cls: 'text-success' },
+  call: { label: 'اتصال', status: null, icon: 'bi-telephone-fill', cls: 'text-dark' }
+};
+function persistQuiet() { localStorage.setItem(STORAGE_KEY, JSON.stringify(patientsState)); }
+function addLog(p, entry) {
+  if (!p.contactLog) p.contactLog = [];
+  p.contactLog.unshift(Object.assign({ id: 'c-' + Date.now() + '-' + Math.floor(Math.random() * 1000), ts: new Date().toISOString() }, entry));
+  if (p.contactLog.length > 60) p.contactLog.length = 60;
+}
+function logContact(id, type) {
+  const p = patientsState.find(x => x.id === id); if (!p) return;
+  addLog(p, { type });
+  persistQuiet();
+  setTimeout(renderAllViews, 600);
+}
+function quickResult(id, result) {
+  const p = patientsState.find(x => x.id === id); if (!p) return;
+  const r = RESULT_LABELS[result];
+  p.status = r.status;
+  addLog(p, { type: result, forDate: p.nextVisit || '' });
+  saveStateToLocalStorage();
+  refreshProfileIfOpen(id);
+}
+function refreshProfileIfOpen(id) {
+  if (document.getElementById('patient-profile-overlay').classList.contains('active')) renderPatientProfileData(id);
+}
+let callResultModal = null;
+function openCallResult(id, preset) {
+  const p = patientsState.find(x => x.id === id); if (!p) return;
+  document.getElementById('cr-patient-id').value = id;
+  document.getElementById('cr-patient-name').textContent = p.fullName;
+  document.getElementById('cr-spoke').value = '';
+  document.getElementById('cr-note').value = '';
+  document.getElementById('cr-date').value = p.nextVisit || offsetDateStr(1);
+  document.getElementById('cr-time').value = p.nextTime || '';
+  const radio = document.querySelector('input[name="cr-result"][value="' + (preset || 'confirmed') + '"]');
+  if (radio) radio.checked = true;
+  crToggle();
+  if (!callResultModal) callResultModal = new bootstrap.Modal(document.getElementById('callResultModal'));
+  callResultModal.show();
+}
+function crToggle() {
+  const v = (document.querySelector('input[name="cr-result"]:checked') || {}).value;
+  document.getElementById('cr-postpone-box').style.display = v === 'postponed' ? 'block' : 'none';
+}
+function submitCallResult(e) {
+  e.preventDefault();
+  const id = document.getElementById('cr-patient-id').value;
+  const p = patientsState.find(x => x.id === id); if (!p) return;
+  const result = (document.querySelector('input[name="cr-result"]:checked') || {}).value || 'note';
+  const note = document.getElementById('cr-note').value.trim();
+  const spoke = document.getElementById('cr-spoke').value.trim();
+  const entry = { type: result, note, spoke, forDate: p.nextVisit || '' };
+  if (result === 'postponed') {
+    const nd = document.getElementById('cr-date').value;
+    if (!nd) { alert('اختار تاريخ الموعد الجديد.'); return; }
+    entry.newDate = nd;
+    p.nextTime = document.getElementById('cr-time').value || '';
+    if (p.visits && p.visits.length) p.visits[0].nextVisitDate = nd;
+    p.nextVisit = nd;
+  }
+  if (RESULT_LABELS[result].status) p.status = RESULT_LABELS[result].status;
+  addLog(p, entry);
+  saveStateToLocalStorage();
+  callResultModal.hide();
+  refreshProfileIfOpen(id);
+}
+function lastLogLine(p) {
+  const l = (p.contactLog || []).find(x => x.type !== 'whatsapp' && x.type !== 'call') || (p.contactLog || [])[0];
+  if (!l) return '';
+  const r = RESULT_LABELS[l.type] || { label: l.type, icon: 'bi-dot', cls: '' };
+  return '<div class="small text-muted mb-2"><i class="bi ' + r.icon + ' ' + r.cls + '"></i> آخر تواصل: <strong>' + esc(r.label) + '</strong> · ' + fmtStamp(l.ts) + (l.note ? ' · ' + esc(l.note) : '') + '</div>';
+}
+
+// ---------- week-ahead follow-ups view ----------
+let followupDay = 1; // 0..6 or 'week'
+function openFollowupDay(n) {
+  followupDay = n;
+  switchNavTab('tomorrow', null);
+  renderTomorrowPage();
+}
+function setFollowupDay(n) { followupDay = n; renderTomorrowPage(); }
+
+function followupsFor(n) {
+  return patientsState.filter(p => daysFromToday(p.nextVisit) === n)
+    .sort((a, b) => (a.nextTime || '99').localeCompare(b.nextTime || '99') || a.fullName.localeCompare(b.fullName, 'ar'));
+}
+function dayLabel(n) {
+  return n === 0 ? 'اليوم' : n === 1 ? 'غداً' : n === 2 ? 'بعد غد' : 'بعد ' + n + ' أيام';
+}
+function dayWeekdayDate(n) {
+  const d = parseLocal(offsetDateStr(n));
+  return ARABIC_WEEKDAYS[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1);
+}
+function followupCardHtml(p) {
+  const id = esc(p.id);
+  return '<div class="card border-gold shadow-sm rounded-4 p-3 mb-3 bg-white">' +
+    '<div class="d-flex justify-content-between align-items-center mb-2">' +
+    '<span class="badge ' + getStatusClass(p.status) + ' rounded-3 px-3 py-1">' + esc(p.status) + '</span>' +
+    '<span class="text-secondary small">ملف: <strong class="font-monospace text-dark">' + esc(p.fileNumber) + '</strong></span></div>' +
+    '<h6 class="fw-bold text-dark fs-5 mb-1">' + esc(p.fullName) + '</h6>' +
+    '<div class="small text-muted font-monospace mb-2"><i class="bi bi-telephone text-gold-deep" style="transform: scaleX(-1);"></i> ' + esc(p.mobileNumber) +
+    (p.nextTime ? ' &nbsp;·&nbsp; <i class="bi bi-clock text-gold-deep"></i> ' + esc(fmtTime(p.nextTime)) : '') + '</div>' +
+    (p.notes ? '<div class="small text-danger fw-semibold mb-2" style="font-size:.75rem;">ملاحظات طبية: ' + esc(p.notes.length > 80 ? p.notes.slice(0, 80) + '…' : p.notes) + '</div>' : '') +
+    lastLogLine(p) +
+    '<div class="d-flex gap-2 mb-2">' +
+    '<a href="' + esc(waLink(p)) + '" target="_blank" rel="noopener" onclick="logContact(\'' + id + '\',\'whatsapp\')" class="btn whatsapp-btn btn-sm flex-fill rounded-3 text-white fw-bold"><i class="bi bi-whatsapp me-1 ml-1"></i> واتساب</a>' +
+    '<a href="tel:' + cleanPhoneDigits(p.mobileNumber) + '" onclick="logContact(\'' + id + '\',\'call\')" class="btn btn-outline-black btn-sm flex-fill rounded-3"><i class="bi bi-telephone-fill me-1 ml-1" style="transform: scaleX(-1);"></i> اتصال</a>' +
+    '<button onclick="openRegisterAttendanceModal(\'' + id + '\')" class="btn btn-black-gold btn-sm px-3 rounded-3"><i class="bi bi-check2 me-1 ml-1"></i> حضر</button></div>' +
+    '<div class="d-flex gap-2">' +
+    '<button onclick="quickResult(\'' + id + '\',\'confirmed\')" class="btn btn-sm flex-fill rounded-3 res-btn res-confirmed">✓ مؤكد</button>' +
+    '<button onclick="quickResult(\'' + id + '\',\'noanswer\')" class="btn btn-sm flex-fill rounded-3 res-btn res-noanswer">مردش</button>' +
+    '<button onclick="openCallResult(\'' + id + '\',\'postponed\')" class="btn btn-sm flex-fill rounded-3 res-btn res-postponed">اتأجل</button>' +
+    '<button onclick="openCallResult(\'' + id + '\',\'note\')" class="btn btn-sm rounded-3 res-btn" aria-label="ملاحظة"><i class="bi bi-pencil-square"></i></button></div>' +
+    '</div>';
+}
+function renderTomorrowPage() {
+  const chips = document.getElementById('day-chips');
+  const container = document.getElementById('tomorrow-cards-list');
+  if (!chips || !container) return;
+  let total = 0, html = '';
+  for (let n = 0; n < 7; n++) {
+    const c = followupsFor(n).length; total += c;
+    html += '<button class="day-chip ' + (followupDay === n ? 'active' : '') + '" onclick="setFollowupDay(' + n + ')">' +
+      '<span class="dc-top">' + dayLabel(n) + '</span><span class="dc-sub">' + dayWeekdayDate(n) + '</span>' +
+      '<span class="dc-count">' + c + '</span></button>';
+  }
+  html += '<button class="day-chip ' + (followupDay === 'week' ? 'active' : '') + '" onclick="setFollowupDay(\'week\')">' +
+    '<span class="dc-top">الأسبوع كله</span><span class="dc-sub">7 أيام</span><span class="dc-count">' + total + '</span></button>';
+  chips.innerHTML = html;
+
+  let out = '';
+  if (followupDay === 'week') {
+    for (let n = 0; n < 7; n++) {
+      const l = followupsFor(n);
+      if (!l.length) continue;
+      out += '<div class="fw-bold text-gold-deep small mb-2 mt-3">' + dayLabel(n) + ' · ' + dayWeekdayDate(n) + ' (' + l.length + ')</div>' + l.map(followupCardHtml).join('');
+    }
+    if (!out) out = emptyDay('مفيش متابعات في الأسبوع الجاي');
+  } else {
+    const l = followupsFor(followupDay);
+    out = l.length ? l.map(followupCardHtml).join('') : emptyDay('مفيش متابعات ' + (followupDay === 0 ? 'النهارده' : followupDay === 1 ? 'بكرة' : 'في اليوم ده'));
+  }
+  container.innerHTML = out;
+}
+function emptyDay(msg) {
+  return '<div class="text-center py-5 bg-white rounded-4 border-subtle p-4 shadow-sm text-secondary"><i class="bi bi-moon-stars fs-1 text-gold-deep"></i><p class="mt-2 mb-0 fw-bold">' + msg + '</p></div>';
+}
+
+function renderStatsDashboard() {
+  const today = getTodayStr();
+  let overdue = 0, attended = 0, week = 0, d0 = 0, d1 = 0, d2 = 0;
+  patientsState.forEach(p => {
+    const n = daysFromToday(p.nextVisit);
+    if (n === 0) d0++; else if (n === 1) d1++; else if (n === 2) d2++;
+    if (n !== null && n >= 0 && n <= 6) week++;
+    if (getDaysDiff(today, p.nextVisit) > 7) overdue++;
+    if (isAttendedThisCalendarMonth(p)) attended++;
+  });
+  const set = (i, v) => { const e = document.getElementById(i); if (e) e.textContent = v; };
+  set('stat-total-patients', patientsState.length);
+  set('stat-today-patients', d0);
+  set('stat-tomorrow-patients', d1);
+  set('stat-after-tomorrow-patients', d2);
+  set('stat-third-day-patients', week);
+  set('stat-overdue-patients', overdue);
+  set('stat-attended-month', attended);
+  renderBackupReminder();
+}
+
+// ---------- profile log ----------
+const _origRenderProfile = renderPatientProfileData;
+renderPatientProfileData = function (id) {
+  _origRenderProfile(id);
+  const p = patientsState.find(x => x.id === id); if (!p) return;
+  document.getElementById('profile-whatsapp-a').href = waLink(p);
+  document.getElementById('profile-whatsapp-a').onclick = () => logContact(id, 'whatsapp');
+  const nt = document.getElementById('profile-next-visit');
+  if (nt && p.nextTime) nt.textContent = (p.nextVisit || '') + ' · ' + fmtTime(p.nextTime);
+  document.getElementById('profile-result-btn').onclick = () => openCallResult(id, 'note');
+  const box = document.getElementById('profile-contact-log');
+  const log = p.contactLog || [];
+  box.innerHTML = log.length ? log.map(l => {
+    const r = RESULT_LABELS[l.type] || { label: l.type, icon: 'bi-dot', cls: '' };
+    return '<div class="d-flex gap-2 py-2 border-bottom border-light"><i class="bi ' + r.icon + ' ' + r.cls + ' mt-1"></i><div class="flex-fill">' +
+      '<div class="small fw-bold text-dark">' + esc(r.label) + (l.newDate ? ' → ' + esc(fmtDMY(l.newDate)) : '') + (l.spoke ? ' · مع: ' + esc(l.spoke) : '') + '</div>' +
+      (l.note ? '<div class="small text-secondary">' + esc(l.note) + '</div>' : '') +
+      '<div class="text-muted" style="font-size:.7rem;">' + fmtStamp(l.ts) + '</div></div></div>';
+  }).join('') : '<div class="small text-muted text-center py-2">لسه مفيش تواصل متسجل.</div>';
+};
+
+// ---------- backup reminder ----------
+function markBackupDone() { localStorage.setItem(BACKUP_KEY, new Date().toISOString()); renderBackupReminder(); }
+const _expJ = exportJSONBackup;
+exportJSONBackup = function () { _expJ(); if (patientsState.length) markBackupDone(); };
+const _expX = exportToExcel;
+exportToExcel = function () { _expX(); if (patientsState.length) markBackupDone(); };
+function backupAgeDays() {
+  const t = localStorage.getItem(BACKUP_KEY);
+  if (!t) return null;
+  return Math.floor((Date.now() - new Date(t).getTime()) / 86400000);
+}
+function renderBackupReminder() {
+  const box = document.getElementById('backup-reminder');
+  const info = document.getElementById('backup-last-info');
+  const age = backupAgeDays();
+  if (info) info.textContent = age === null ? 'لسه ماعملتش نسخة احتياطية.' : 'آخر نسخة احتياطية: من ' + (age === 0 ? 'النهارده' : age + ' يوم') + '.';
+  if (!box) return;
+  if (patientsState.length && (age === null || age >= 7)) {
+    box.style.display = 'block';
+    box.querySelector('.br-text').textContent = age === null ? 'ماعملتش نسخة احتياطية لحد دلوقتي. لو الموبايل اتمسح أو المتصفح اتفضى الداتا هتضيع.' : 'عدّى ' + age + ' يوم على آخر نسخة احتياطية. خد نسخة جديدة.';
+  } else box.style.display = 'none';
+}
+
+// ---------- settings UI ----------
+function loadSettingsForm() {
+  const s = getSettings();
+  document.getElementById('set-clinic').value = s.clinic;
+  document.getElementById('set-branch').value = s.branch;
+  document.getElementById('set-address').value = s.address;
+  document.getElementById('set-tpl').value = s.tpl;
+  document.getElementById('set-tpl-late').value = s.tplLate;
+  previewTemplate();
+}
+function currentFormSettings() {
+  return {
+    clinic: document.getElementById('set-clinic').value.trim(),
+    branch: document.getElementById('set-branch').value.trim(),
+    address: document.getElementById('set-address').value.trim(),
+    tpl: document.getElementById('set-tpl').value,
+    tplLate: document.getElementById('set-tpl-late').value
+  };
+}
+function previewTemplate() {
+  const saved = localStorage.getItem(SETTINGS_KEY);
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(currentFormSettings()));
+  const sample = { fullName: 'أحمد محمد', nextVisit: offsetDateStr(1), nextTime: '16:30' };
+  const msg = buildMessage(sample, false);
+  if (saved === null) localStorage.removeItem(SETTINGS_KEY); else localStorage.setItem(SETTINGS_KEY, saved);
+  document.getElementById('set-preview').textContent = msg;
+}
+function saveSettingsForm() {
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(currentFormSettings()));
+  previewTemplate();
+  renderAllViews();
+  alert('تم حفظ رسالة الواتساب.');
+}
+function resetSettingsForm() {
+  if (!confirm('الرجوع للرسالة الأصلية؟')) return;
+  localStorage.removeItem(SETTINGS_KEY);
+  loadSettingsForm();
+  renderAllViews();
+}
+function insertPlaceholder(targetId, ph) {
+  const el = document.getElementById(targetId);
+  const s = el.selectionStart || el.value.length;
+  el.value = el.value.slice(0, s) + ph + el.value.slice(el.selectionEnd || s);
+  el.focus(); previewTemplate();
+}
+function clearDemoPatients() {
+  const n = patientsState.filter(p => String(p.id).startsWith('p-seed-')).length;
+  if (!n) { alert('مفيش مرضى تجريبيين في التطبيق.'); return; }
+  if (!confirm('هيتمسح ' + n + ' مرضى تجريبيين بس، والمرضى الحقيقيين مش هيتأثروا. تكمل؟')) return;
+  patientsState = patientsState.filter(p => !String(p.id).startsWith('p-seed-'));
+  saveStateToLocalStorage();
+}
+function refreshApp() {
+  const u = location.origin + location.pathname + '?r=' + Date.now();
+  location.replace(u);
+}
+
+// ---------- PIN lock ----------
+let lockMode = 'unlock', lockBuf = '', lockFirst = '', lockHiddenAt = 0;
+async function hashPin(pin, salt) {
+  const data = new TextEncoder().encode(salt + ':' + pin);
+  if (window.crypto && crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  let h = 5381; const s = salt + ':' + pin;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return 'f' + h;
+}
+function getPinRec() { try { return JSON.parse(localStorage.getItem(PIN_KEY) || 'null'); } catch (e) { return null; } }
+function lockEl(id) { return document.getElementById(id); }
+function showLock(mode) {
+  lockMode = mode; lockBuf = ''; lockFirst = '';
+  const T = {
+    setNew: ['اختار كود PIN', 'من 4 لـ 6 أرقام. هتحتاجه كل ما تفتح التطبيق.'],
+    unlock: ['أدخل كود PIN', 'التطبيق فيه بيانات مرضى.'],
+    verifyOld: ['أدخل الـ PIN الحالي', 'علشان تغيّره.']
+  }[mode];
+  lockEl('lock-title').textContent = T[0];
+  lockEl('lock-sub').textContent = T[1];
+  lockEl('lock-error').textContent = '';
+  lockEl('lock-forgot').style.display = mode === 'setNew' ? 'none' : 'inline';
+  lockEl('lock-cancel').style.display = mode === 'verifyOld' || (mode === 'setNew' && getPinRec()) ? 'inline' : 'none';
+  lockEl('lock-screen').classList.add('active');
+  drawDots();
+}
+function hideLock() { lockEl('lock-screen').classList.remove('active'); lockBuf = ''; }
+function drawDots() {
+  let h = '';
+  for (let i = 0; i < Math.max(4, lockBuf.length); i++) h += '<span class="pin-dot ' + (i < lockBuf.length ? 'on' : '') + '"></span>';
+  lockEl('lock-dots').innerHTML = h;
+  lockEl('lock-ok').disabled = lockBuf.length < 4;
+}
+function pinKey(k) {
+  if (lockEl('lock-error').dataset.locked === '1') return;
+  if (k === 'del') lockBuf = lockBuf.slice(0, -1);
+  else if (lockBuf.length < 6) lockBuf += k;
+  lockEl('lock-error').textContent = '';
+  drawDots();
+  if (lockMode === 'unlock' && lockBuf.length === 6) pinSubmit();
+}
+async function pinSubmit() {
+  if (lockBuf.length < 4) return;
+  const rec = getPinRec();
+  if (lockMode === 'setNew') {
+    if (!lockFirst) { lockFirst = lockBuf; lockBuf = ''; lockEl('lock-title').textContent = 'أكّد الكود'; lockEl('lock-sub').textContent = 'اكتب نفس الكود تاني.'; drawDots(); return; }
+    if (lockFirst !== lockBuf) { lockFirst = ''; lockBuf = ''; lockEl('lock-title').textContent = 'اختار كود PIN'; lockEl('lock-error').textContent = 'الكودين مش زي بعض، جرب تاني.'; drawDots(); return; }
+    const salt = Math.random().toString(36).slice(2) + Date.now();
+    localStorage.setItem(PIN_KEY, JSON.stringify({ salt, hash: await hashPin(lockBuf, salt) }));
+    localStorage.removeItem(PIN_FAIL_KEY);
+    hideLock(); renderPinStatus();
+    return;
+  }
+  const ok = rec && (await hashPin(lockBuf, rec.salt)) === rec.hash;
+  if (ok) {
+    localStorage.removeItem(PIN_FAIL_KEY);
+    if (lockMode === 'verifyOld') { showLock('setNew'); return; }
+    hideLock(); return;
+  }
+  let f = {}; try { f = JSON.parse(localStorage.getItem(PIN_FAIL_KEY) || '{}'); } catch (e) {}
+  f.n = (f.n || 0) + 1;
+  lockBuf = ''; drawDots();
+  if (f.n >= 5) { f.until = Date.now() + 30000; f.n = 0; }
+  localStorage.setItem(PIN_FAIL_KEY, JSON.stringify(f));
+  lockEl('lock-error').textContent = 'الكود غلط.';
+  checkLockout();
+}
+function checkLockout() {
+  let f = {}; try { f = JSON.parse(localStorage.getItem(PIN_FAIL_KEY) || '{}'); } catch (e) {}
+  const e = lockEl('lock-error');
+  if (f.until && f.until > Date.now()) {
+    e.dataset.locked = '1';
+    const tick = () => {
+      const s = Math.ceil((f.until - Date.now()) / 1000);
+      if (s <= 0) { e.dataset.locked = '0'; e.textContent = ''; return; }
+      e.textContent = 'محاولات كتير. استنى ' + s + ' ثانية.'; setTimeout(tick, 500);
+    };
+    tick();
+  } else e.dataset.locked = '0';
+}
+function pinCancel() { hideLock(); }
+function pinForgot() {
+  if (!confirm('لو نسيت الكود لازم نمسح كل بيانات التطبيق من الموبايل ده، وتبدأ من الأول (أو ترجّع نسخة احتياطية). تكمل؟')) return;
+  if (!confirm('تأكيد أخير: هيتمسح كل المرضى من الموبايل ده.')) return;
+  localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(PIN_KEY); localStorage.removeItem(PIN_FAIL_KEY);
+  location.reload();
+}
+function changePin() { if (getPinRec()) showLock('verifyOld'); else showLock('setNew'); }
+function lockNow() { if (getPinRec()) showLock('unlock'); else showLock('setNew'); }
+function renderPinStatus() { const e = lockEl('pin-status'); if (e) e.textContent = getPinRec() ? 'الحماية بالـ PIN مفعّلة.' : 'مفيش PIN لسه.'; }
+
+function initKeypad() {
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'];
+  lockEl('lock-pad').innerHTML = keys.map(k => k === '' ? '<span></span>' :
+    '<button type="button" class="pin-key" onclick="pinKey(\'' + k + '\')">' + (k === 'del' ? '⌫' : k) + '</button>').join('');
+  const icon = document.querySelector('link[rel="icon"]');
+  if (icon) lockEl('lock-logo').src = icon.href;
+}
+
+window.addEventListener('load', () => {
+  initKeypad();
+  showLock(getPinRec() ? 'unlock' : 'setNew');
+  checkLockout();
+  renderPinStatus();
+  loadSettingsForm();
+  renderBackupReminder();
+  document.getElementById('call-result-form').addEventListener('submit', submitCallResult);
+  document.getElementById('app-version').textContent = 'الإصدار ' + APP_VERSION;
+  const s = document.getElementById('set-tpl'); if (s) ['set-clinic', 'set-branch', 'set-address', 'set-tpl', 'set-tpl-late'].forEach(i => document.getElementById(i).addEventListener('input', previewTemplate));
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) lockHiddenAt = Date.now();
+  else if (lockHiddenAt && Date.now() - lockHiddenAt > 60000 && getPinRec() && !lockEl('lock-screen').classList.contains('active')) showLock('unlock');
+});
   </script>
 </body>
 </html>

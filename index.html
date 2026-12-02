@@ -1,0 +1,2181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Class Dent Follow up | نظام متابعة الأسنان</title>
+  <meta name="description" content="Class Dent Follow up - نظام احترافي لإدارة مواعيد ومتابعة مرضى عيادة الأسنان بدورة الـ 28 يوماً">
+  <meta property="og:title" content="Class Dent Follow up | نظام متابعة الأسنان">
+  <meta property="og:description" content="Class Dent Follow up - نظام احترافي لإدارة مواعيد ومتابعة مرضى عيادة الأسنان بدورة الـ 28 يوماً">
+  
+  <!-- Font Cairo for premium Arabic typography and JetBrains Mono for numbers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 RTL & Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- SheetJS CDN for Import/Export Excel -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      --primary-color: #111111;       /* Obsidian Black */
+      --primary-hover: #27272A;       /* Charcoal Hover */
+      --accent-color: #D4AF37;        /* Metallic Champagne Gold */
+      --accent-text: #8A6608;         /* Accessible Deep Gold for Light Surfaces */
+      --gold-soft: #FBF6E8;           /* Soft Champagne Tint */
+      --gold-border: rgba(212, 175, 55, 0.45);
+      --success-color: #16A34A;       /* Attendance Green */
+      --warning-color: #D97706;       /* Status Amber */
+      --danger-color: #DC2626;        /* Overdue Crimson */
+      --bg-color: #F7F7F5;            /* Warm Alabaster White Canvas */
+      --surface-color: #FFFFFF;       /* Crisp Pure White Card */
+      --border-subtle: #E5E5E0;       /* Neutral Hairline Border */
+      --text-main: #111111;           /* Crisp Black Ink */
+      --text-muted: #52525B;          /* Zinc Charcoal Muted */
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding-bottom: 88px;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-shell-container {
+      max-width: 960px;
+      margin-inline: auto;
+    }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #D4D4D8;
+      border-radius: 3px;
+    }
+
+    /* Primary (Black) and Accent (Gold) theme utilities */
+    .bg-primary-custom { background-color: var(--primary-color) !important; }
+    .text-primary-custom { color: var(--primary-color) !important; }
+    .border-primary-custom { border-color: var(--primary-color) !important; }
+    .bg-accent-custom { background-color: var(--accent-color) !important; }
+    .text-accent-custom { color: var(--accent-text) !important; }
+    .text-gold-bright { color: var(--accent-color) !important; }
+    .text-gold-deep { color: var(--accent-text) !important; }
+    .bg-gold-soft { background-color: var(--gold-soft) !important; }
+    .border-gold { border: 1px solid var(--gold-border) !important; }
+    .border-subtle { border: 1px solid var(--border-subtle) !important; }
+
+    /* Brand Header */
+    .brand-header {
+      background: linear-gradient(135deg, #09090B 0%, #18181B 100%);
+      border-bottom: 2px solid var(--accent-color);
+      color: #FFFFFF;
+    }
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      background-color: #18181B;
+      border: 1.5px solid var(--accent-color);
+      color: var(--accent-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .header-date-chip {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #F4E4B0;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Buttons in White, Black & Gold */
+    .btn-black-gold {
+      background-color: var(--primary-color);
+      color: #FFFFFF;
+      border: 1px solid var(--accent-color);
+      font-weight: 600;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-black-gold:hover, .btn-black-gold:focus {
+      background-color: var(--primary-hover);
+      color: #F4E4B0;
+      border-color: var(--accent-color);
+    }
+    .btn-black-gold i {
+      color: var(--accent-color);
+    }
+
+    .btn-outline-black {
+      background-color: #FFFFFF;
+      color: var(--primary-color);
+      border: 1px solid #D4D4D8;
+      font-weight: 600;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-outline-black:hover, .btn-outline-black:focus {
+      background-color: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+
+    .btn-gold-soft {
+      background-color: var(--gold-soft);
+      color: var(--primary-color);
+      border: 1px solid var(--gold-border);
+      font-weight: 600;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-gold-soft:hover, .btn-gold-soft:focus {
+      background-color: #F5ECCB;
+      color: var(--primary-color);
+      border-color: var(--accent-color);
+    }
+
+    /* Layout & Styling utilities */
+    .rounded-4 { border-radius: 1rem !important; }
+    .rounded-3 { border-radius: 0.75rem !important; }
+    .shadow-sm { box-shadow: 0 2px 8px rgba(17, 17, 17, 0.04) !important; }
+    .shadow-md { box-shadow: 0 8px 20px rgba(17, 17, 17, 0.06) !important; }
+    
+    .font-monospace {
+      font-family: 'JetBrains Mono', monospace !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Search bar custom styling */
+    .search-wrapper {
+      position: relative;
+    }
+    .search-wrapper i {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #71717A;
+    }
+    .search-wrapper input {
+      padding-right: 45px;
+      border: 1px solid var(--border-subtle);
+      background-color: #FFFFFF;
+    }
+    .search-wrapper input:focus,
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+
+    /* Stats Cards */
+    .stat-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+    .stat-card:hover {
+      border-color: var(--accent-color);
+    }
+    .stat-card:active {
+      transform: scale(0.98);
+    }
+    .stat-card .stat-icon {
+      position: absolute;
+      left: -12px;
+      bottom: -12px;
+      font-size: 4.2rem;
+      opacity: 0.07;
+      transform: rotate(-12deg);
+      transition: transform 0.3s ease;
+    }
+    .stat-card:hover .stat-icon {
+      transform: scale(1.08) rotate(-5deg);
+    }
+    .stat-card-obsidian {
+      background: linear-gradient(135deg, #111111 0%, #1F1F23 100%);
+      border: 1px solid var(--accent-color);
+      color: #FFFFFF;
+    }
+    .stat-card-obsidian .stat-icon {
+      color: var(--accent-color);
+      opacity: 0.14;
+    }
+
+    /* Horizontal scroll filter controls */
+    .scroll-pills-container {
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 10px 0;
+      scrollbar-width: none;
+    }
+    .scroll-pills-container::-webkit-scrollbar {
+      display: none;
+    }
+    .scroll-pills-container .pill-btn {
+      display: inline-block;
+      padding: 7px 16px;
+      margin-left: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background-color: #FFFFFF;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .scroll-pills-container .pill-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--primary-color);
+    }
+    .scroll-pills-container .pill-btn.active {
+      background-color: var(--primary-color);
+      border-color: var(--accent-color);
+      color: #F4E4B0;
+    }
+
+    /* Bottom navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 68px;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 1030;
+      box-shadow: 0 -4px 16px rgba(17, 17, 17, 0.05);
+    }
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #71717A;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      flex-grow: 1;
+      height: 100%;
+      transition: all 0.2s ease;
+      border: none;
+      background: none;
+      padding: 0;
+      position: relative;
+    }
+    .bottom-nav-item i {
+      font-size: 1.3rem;
+      margin-bottom: 2px;
+      transition: transform 0.2s ease;
+    }
+    .bottom-nav-item.active {
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+    .bottom-nav-item.active i {
+      color: var(--accent-text);
+      transform: translateY(-2px);
+    }
+    .bottom-nav-item.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 36px;
+      height: 3px;
+      background-color: var(--accent-color);
+      border-radius: 0 0 4px 4px;
+    }
+
+    /* Sub-view switcher logic */
+    .app-view {
+      display: none;
+    }
+    .app-view.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    /* Sliding profile popup overlay */
+    .profile-overlay {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--bg-color);
+      z-index: 1050;
+      display: none;
+      overflow-y: auto;
+      padding-bottom: 36px;
+    }
+    .profile-overlay.active {
+      display: block;
+      animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    /* Touch Friendly elements */
+    .btn, .form-control, .form-select {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .form-control, .form-select {
+      display: block;
+    }
+    .patient-card {
+      border: 1px solid var(--border-subtle) !important;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .patient-card:hover {
+      border-color: var(--gold-border) !important;
+    }
+    .patient-card:active {
+      transform: scale(0.99);
+    }
+
+    /* Custom status badge colors (White / Black / Gold + Semantic clarity) */
+    .badge-regular { background-color: #111111; color: #F4E4B0; border: 1px solid #D4AF37; }
+    .badge-confirmed { background-color: #D4AF37; color: #111111; }
+    .badge-no-reply { background-color: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+    .badge-postponed { background-color: #3F3F46; color: #FFFFFF; }
+    .badge-paused { background-color: var(--danger-color); color: #FFFFFF; }
+
+    .whatsapp-btn {
+      background-color: #16A34A;
+      color: white;
+      border: none;
+    }
+    .whatsapp-btn:hover {
+      background-color: #15803D;
+      color: white;
+    }
+
+    .modal-header-luxury {
+      background-color: #111111;
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--accent-color) !important;
+    }
+  </style>
+<link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0d6efd">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+  <!-- Top Global Header -->
+  <header class="brand-header py-3 px-3 shadow-sm">
+    <div class="container app-shell-container d-flex justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2.5">
+        <div class="brand-emblem shadow-sm">
+          <i class="bi bi-shield-plus fs-5"></i>
+        </div>
+        <div>
+          <h1 class="h6 mb-0 fw-bold text-white" dir="ltr" style="letter-spacing: 0.01em;">Class Dent Follow up</h1>
+          <span class="x-small d-block" style="font-size: 0.72rem; font-weight: 600; color: #D4AF37;">نظام متابعة مواعيد الأسنان</span>
+        </div>
+      </div>
+      <div>
+        <span id="current-system-date" class="header-date-chip font-monospace"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- View Port Container -->
+  <main class="container app-shell-container mt-3 px-3">
+
+    <!-- 1. الرئيسية (DASHBOARD VIEW) -->
+    <section id="view-home" class="app-view active">
+      <div class="welcome-box bg-white p-3.5 rounded-4 shadow-sm mb-4 border-gold">
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <div>
+            <h4 class="h5 mb-1 fw-bold text-dark">مرحباً بك في <span dir="ltr" class="text-gold-deep">Class Dent Follow up</span></h4>
+            <p class="text-secondary small mb-0">يرجى متابعة مواعيد المرضى المسجلين لضمان الالتزام بدورة الـ 28 يوماً.</p>
+          </div>
+          <div class="d-none d-sm-flex align-items-center justify-content-center rounded-3 bg-gold-soft border-gold" style="width: 44px; height: 44px; flex-shrink: 0;">
+            <i class="bi bi-calendar2-heart fs-5 text-gold-deep"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento-style Dashboard Cards -->
+      <h6 class="fw-bold mb-3 d-flex align-items-center text-secondary small">
+        <i class="bi bi-grid-fill me-1.5 ml-1.5 text-gold-deep"></i>
+        مؤشرات المتابعة وعيادة الأسنان
+      </h6>
+      <div class="row g-3">
+        
+        <!-- Counter Cards -->
+        <div class="col-6 col-md-3">
+          <div class="card stat-card rounded-4 p-3 shadow-sm bg-white h-100" onclick="switchFilterAndNavigate('all')">
+            <i class="bi bi-people-fill stat-icon text-dark"></i>
+            <span class="text-muted small fw-semibold">إجمالي المرضى</span>
+            <h3 id="stat-total-patients" class="fw-bold text-dark font-monospace mt-2 mb-0">0</h3>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="card stat-card rounded-4 p-3 shadow-sm bg-white border-gold h-100" onclick="switchFilterAndNavigate('tomorrow')">
+            <i class="bi bi-calendar-event-fill stat-icon text-gold-bright"></i>
+            <span class="text-gold-deep small fw-bold">مواعيد الغد</span>
+            <h3 id="stat-tomorrow-patients" class="fw-bold text-gold-deep font-monospace mt-2 mb-0">0</h3>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="card stat-card rounded-4 p-3 shadow-sm bg-white h-100" onclick="switchFilterAndNavigate('after-tomorrow')">
+            <i class="bi bi-calendar-plus-fill stat-icon text-dark"></i>
+            <span class="text-dark small fw-semibold">مواعيد بعد غد</span>
+            <h3 id="stat-after-tomorrow-patients" class="fw-bold text-dark font-monospace mt-2 mb-0">0</h3>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="card stat-card rounded-4 p-3 shadow-sm bg-white h-100" onclick="switchFilterAndNavigate('third-day')">
+            <i class="bi bi-calendar3 stat-icon text-gold-deep"></i>
+            <span class="text-muted small fw-semibold">مواعيد اليوم الثالث</span>
+            <h3 id="stat-third-day-patients" class="fw-bold text-dark font-monospace mt-2 mb-0">0</h3>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="card stat-card rounded-4 p-3 shadow-sm border h-100" style="background-color: #FEF2F2; border-color: #FECACA !important;" onclick="switchFilterAndNavigate('overdue')">
+            <i class="bi bi-exclamation-triangle-fill stat-icon text-danger" style="opacity: 0.14;"></i>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="text-danger fw-bold small">المرضى المتأخرون</span>
+                <p class="text-danger-emphasis x-small mb-0 mt-0.5" style="font-size: 0.75rem;">تأخروا عن الموعد بأكثر من 7 أيام</p>
+              </div>
+              <h3 id="stat-overdue-patients" class="fw-bold text-danger font-monospace mb-0">0</h3>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="card stat-card stat-card-obsidian rounded-4 p-3 shadow-sm h-100" onclick="switchFilterAndNavigate('attended-current-month')">
+            <i class="bi bi-check-circle-fill stat-icon"></i>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="text-gold-bright fw-bold small">حضور هذا الشهر</span>
+                <p class="x-small mb-0 mt-0.5" style="font-size: 0.75rem; color: #D4D4D8;">مرضى سجلوا حضوراً خلال الشهر الجاري</p>
+              </div>
+              <h3 id="stat-attended-month" class="fw-bold text-gold-bright font-monospace mb-0">0</h3>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Tips Box -->
+      <div class="bg-gold-soft p-3 rounded-4 border-gold mt-4">
+        <h6 class="fw-bold text-dark"><i class="bi bi-clock-history text-gold-deep me-1.5 ml-1.5"></i> قاعدة الـ 28 يوماً (4 أسابيع)</h6>
+        <p class="text-secondary small mb-0" style="line-height: 1.6;">
+          نظام المتابعة مصمم لإبقاء الموعد القادم للمريض في نفس اليوم من الأسبوع عن طريق إضافة <strong>28 يوماً بالضبط</strong> عند تسجيل حضور المريض.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. قائمة المرضى (PATIENTS DIRECTORY VIEW) -->
+    <section id="view-patients" class="app-view">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold text-dark mb-0">سجل المرضى</h5>
+        <button class="btn btn-black-gold rounded-3 shadow-sm px-3" onclick="openNewPatientModal()">
+          <i class="bi bi-person-plus-fill me-1.5 ml-1.5"></i> مريض جديد
+        </button>
+      </div>
+
+      <!-- Live Search Box -->
+      <div class="search-wrapper mb-3">
+        <i class="bi bi-search"></i>
+        <input type="text" id="patient-search-input" class="form-control rounded-3 shadow-sm" placeholder="ابحث باسم المريض، رقم الملف، أو الهاتف..." oninput="renderPatientsList()">
+      </div>
+
+      <!-- Scrollable Filter Controls -->
+      <div class="scroll-pills-container">
+        <div id="filter-pills" class="d-flex">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Active Filter Status Text -->
+      <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+        <span id="active-filter-title" class="small text-muted fw-bold">الكل</span>
+        <span id="active-filter-count" class="small text-gold-deep fw-bold font-monospace"></span>
+      </div>
+
+      <!-- List of Patient Cards -->
+      <div id="patient-cards-list">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- 3. مواعيد الغد (TOMORROW VIEW) -->
+    <section id="view-tomorrow" class="app-view">
+      <div class="p-3.5 rounded-4 shadow-sm mb-4" style="background: linear-gradient(135deg, #111111 0%, #1F1F23 100%); border: 1px solid var(--accent-color); color: #FFFFFF;">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="fw-bold mb-1 text-gold-bright">مواعيد الغد</h5>
+            <p class="small mb-0" style="color: #D4D4D8;">المرضى الذين موعدهم القادم غداً لإرسال التذكيرات</p>
+          </div>
+          <i class="bi bi-calendar-check fs-1 text-gold-bright opacity-75"></i>
+        </div>
+      </div>
+
+      <!-- Search inside Tomorrow -->
+      <div id="tomorrow-cards-list">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- 4. المتأخرون (OVERDUE VIEW) -->
+    <section id="view-overdue" class="app-view">
+      <div class="p-3.5 bg-danger text-white rounded-4 shadow-sm mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="fw-bold mb-1">المرضى المتأخرون</h5>
+            <p class="small text-white-50 mb-0">تأخروا عن حضور موعدهم بأكثر من 7 أيام</p>
+          </div>
+          <i class="bi bi-clock-fill fs-1 opacity-50"></i>
+        </div>
+      </div>
+
+      <div id="overdue-cards-list">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- 5. الإعدادات والنسخ المتكامل (SETTINGS VIEW) -->
+    <section id="view-settings" class="app-view">
+      <h5 class="fw-bold text-dark mb-3"><i class="bi bi-sliders text-gold-deep me-1.5 ml-1.5"></i> إعدادات النظام والبيانات</h5>
+
+      <!-- Data Operations Card -->
+      <div class="card rounded-4 border-subtle shadow-sm bg-white p-3.5 mb-4">
+        <h6 class="fw-bold mb-3 text-secondary small"><i class="bi bi-file-excel-fill text-success"></i> الاستيراد والتصدير إلى Excel (XLSX)</h6>
+        <div class="d-grid gap-2">
+          <button class="btn btn-outline-success rounded-3 d-flex align-items-center justify-content-center" onclick="exportToExcel()">
+            <i class="bi bi-download me-2 ml-2 fs-5"></i> تصدير البيانات إلى ملف Excel
+          </button>
+          
+          <label for="excel-file-input" class="btn btn-success text-white rounded-3 d-flex align-items-center justify-content-center cursor-pointer m-0">
+            <i class="bi bi-upload me-2 ml-2 fs-5"></i> استيراد البيانات من Excel
+          </label>
+          <input type="file" id="excel-file-input" class="d-none" accept=".xlsx, .xls" onchange="handleExcelImport(event)">
+        </div>
+      </div>
+
+      <!-- JSON Operations Card -->
+      <div class="card rounded-4 border-subtle shadow-sm bg-white p-3.5 mb-4">
+        <h6 class="fw-bold mb-3 text-secondary small"><i class="bi bi-database-fill text-gold-deep"></i> النسخ الاحتياطي السحابي المحلي (JSON)</h6>
+        <div class="d-grid gap-2">
+          <button class="btn btn-gold-soft rounded-3 d-flex align-items-center justify-content-center" onclick="exportJSONBackup()">
+            <i class="bi bi-shield-down me-2 ml-2 fs-5 text-gold-deep"></i> تصدير نسخة احتياطية JSON
+          </button>
+          
+          <label for="json-file-input" class="btn btn-black-gold rounded-3 d-flex align-items-center justify-content-center cursor-pointer m-0">
+            <i class="bi bi-shield-up me-2 ml-2 fs-5"></i> استيراد نسخة احتياطية JSON
+          </label>
+          <input type="file" id="json-file-input" class="d-none" accept=".json" onchange="handleJSONImport(event)">
+        </div>
+      </div>
+
+      <!-- Danger/Demonstration Actions -->
+      <div class="card rounded-4 border-subtle shadow-sm bg-white p-3.5 mb-4">
+        <h6 class="fw-bold mb-3 text-danger small"><i class="bi bi-fire"></i> إجراءات التحكم والتهيئة</h6>
+        <div class="d-grid gap-2">
+          <button class="btn btn-outline-black rounded-3" onclick="triggerSeedMockData()">
+            <i class="bi bi-cloud-arrow-down me-2 ml-2 text-gold-deep"></i> تحميل بيانات تجريبية (ديمو العيادة)
+          </button>
+          <button class="btn btn-outline-danger rounded-3" onclick="clearSystemData()">
+            <i class="bi bi-trash-fill me-2 ml-2"></i> مسح جميع بيانات العيادة بالكامل
+          </button>
+        </div>
+      </div>
+
+      <!-- System Credentials / About -->
+      <div class="text-center text-muted small mt-4">
+        <p class="mb-1 fw-bold text-dark" dir="ltr">Class Dent Follow up</p>
+        <p class="x-small mb-0">مرخص للاستخدام المهني في عيادات الأسنان ومراكز الطب المتقدم</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sliding Fullscreen Patient Profile -->
+  <div id="patient-profile-overlay" class="profile-overlay px-3 pt-3">
+    <div class="container app-shell-container">
+      <!-- Back Header -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <button class="btn bg-white rounded-circle shadow-sm p-1 d-flex align-items-center justify-content-center border-subtle" style="width: 44px; height: 44px;" onclick="closePatientProfile()">
+          <i class="bi bi-arrow-right fs-4 text-dark"></i>
+        </button>
+        <span class="h6 mb-0 fw-bold text-dark">الملف الطبي للمريض</span>
+        <button class="btn btn-gold-soft rounded-3 px-3 shadow-sm" id="profile-edit-meta-btn">
+          <i class="bi bi-pencil-square me-1 ml-1 text-gold-deep"></i> تعديل البيانات
+        </button>
+      </div>
+
+      <!-- Patient Header Card -->
+      <div class="card rounded-4 border-gold shadow-sm p-3.5 mb-4 text-center bg-white" style="border-top: 3px solid var(--accent-color) !important;">
+        <div class="d-flex justify-content-center mb-2">
+          <div class="rounded-circle p-3 d-flex align-items-center justify-content-center fs-3" style="width: 70px; height: 70px; background-color: #111111; border: 1.5px solid #D4AF37;">
+            <i class="bi bi-person-bounding-box text-gold-bright"></i>
+          </div>
+        </div>
+        <h4 class="fw-bold mb-1 text-dark" id="profile-patient-name">---</h4>
+        <div class="d-flex justify-content-center gap-2 align-items-center mb-3 flex-wrap">
+          <span class="badge font-monospace py-1.5 px-3 rounded-3 bg-gold-soft text-dark border-gold fs-7" id="profile-file-number">رقم الملف: ---</span>
+          <span class="badge py-1.5 px-3 rounded-3 fs-7" id="profile-status-badge">---</span>
+        </div>
+
+        <!-- Phone & Interactive Links -->
+        <div class="d-flex justify-content-center gap-3">
+          <a id="profile-whatsapp-a" href="#" target="_blank" class="btn whatsapp-btn d-inline-flex px-3 rounded-3 shadow-sm text-white">
+            <i class="bi bi-whatsapp me-2 ml-2"></i> واتساب
+          </a>
+          <a id="profile-phone-a" href="#" class="btn btn-outline-black d-inline-flex px-3 rounded-3 shadow-sm">
+            <i class="bi bi-telephone me-2 ml-2" style="transform: scaleX(-1);"></i> اتصال هاتفى
+          </a>
+        </div>
+      </div>
+
+      <!-- Medical Notes Card -->
+      <div class="card rounded-4 border-subtle shadow-sm p-3.5 bg-white mb-4">
+        <h6 class="fw-bold mb-2 text-dark"><i class="bi bi-journal-medical text-gold-deep me-1.5 ml-1.5"></i> الملاحظات الطبية وتفاصيل الحالة</h6>
+        <div class="p-3 bg-light rounded-3 text-secondary small border-subtle" id="profile-notes-content" style="min-height: 60px;">
+          ---
+        </div>
+      </div>
+
+      <!-- Core Metrics Section -->
+      <div class="row g-3 mb-4">
+        <div class="col-6">
+          <div class="card bg-white p-3 rounded-3 border-subtle shadow-sm text-center">
+            <span class="text-muted x-small">تاريخ آخر زيارة</span>
+            <span class="h6 fw-bold mt-1 mb-0 font-monospace text-dark" id="profile-last-visit">---</span>
+            <span class="small text-muted font-monospace" id="profile-last-visit-weekday">---</span>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="card bg-gold-soft p-3 rounded-3 border-gold shadow-sm text-center">
+            <span class="text-gold-deep x-small fw-bold">الموعد القادم (بعد 28 يوم)</span>
+            <span class="h6 fw-bold text-dark mt-1 mb-0 font-monospace" id="profile-next-visit">---</span>
+            <span class="small text-gold-deep fw-semibold font-monospace" id="profile-next-visit-weekday">---</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- History of Attendances -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold mb-0 text-dark">
+          <i class="bi bi-hospital text-gold-deep me-1.5 ml-1.5"></i> سجل المتابعات والحضور
+        </h6>
+        <button class="btn btn-black-gold btn-sm rounded-3 py-1.5 px-3" id="profile-add-attendance-btn">
+          <i class="bi bi-plus-circle me-1.5 ml-1.5"></i> تسجيل حضور جديد
+        </button>
+      </div>
+
+      <!-- List of Visited Dates (Touch Cards instead of Desktop tables) -->
+      <div id="profile-visits-timeline-list">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Bar for Single Page Experience -->
+  <nav class="bottom-nav">
+    <button class="bottom-nav-item active" onclick="switchNavTab('home', this)">
+      <i class="bi bi-house-door-fill"></i>
+      الرئيسية
+    </button>
+    <button class="bottom-nav-item" onclick="switchNavTab('patients', this)">
+      <i class="bi bi-people-fill"></i>
+      المرضى
+    </button>
+    <button class="bottom-nav-item" onclick="switchNavTab('tomorrow', this)">
+      <i class="bi bi-calendar-check-fill"></i>
+      الغد
+    </button>
+    <button class="bottom-nav-item" onclick="switchNavTab('overdue', this)">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+      المتأخرون
+    </button>
+    <button class="bottom-nav-item" onclick="switchNavTab('settings', this)">
+      <i class="bi bi-gear-fill"></i>
+      الإعدادات
+    </button>
+  </nav>
+
+  <!-- Modal 1: Add or Edit Patient Metadata -->
+  <div class="modal fade" id="patientModal" tabindex="-1" aria-labelledby="patientModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-subtle shadow-lg">
+        <div class="modal-header modal-header-luxury rounded-top-4 py-3">
+          <h5 class="modal-title fw-bold" id="patientModalLabel">إضافة مريض جديد</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="patient-form">
+            <input type="hidden" id="edit-patient-id">
+            
+            <div class="mb-3">
+              <label for="form-file-number" class="form-label small fw-bold text-secondary">رقم الملف الطبي</label>
+              <input type="text" id="form-file-number" class="form-control rounded-3 font-monospace" placeholder="مثال: 1024" required>
+            </div>
+            
+            <div class="mb-3">
+              <label for="form-full-name" class="form-label small fw-bold text-secondary">اسم المريض بالكامل</label>
+              <input type="text" id="form-full-name" class="form-control rounded-3" placeholder="مثال: محمد أحمد العتيبي" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="form-mobile-number" class="form-label small fw-bold text-secondary">رقم الجوال (جوال / واتساب)</label>
+              <input type="tel" id="form-mobile-number" class="form-control rounded-3 font-monospace" placeholder="مثال: 05XXXXXXXX" required>
+            </div>
+
+            <div class="mb-3">
+              <div class="row">
+                <div class="col-6">
+                  <label for="form-last-visit" class="form-label small fw-bold text-secondary">تاريخ آخر زيارة</label>
+                  <input type="date" id="form-last-visit" class="form-control rounded-3 font-monospace" onchange="autoCalculateNextVisitDate()">
+                </div>
+                <div class="col-6">
+                  <label for="form-next-visit" class="form-label small fw-bold text-secondary">الموعد القادم (+28 يوم)</label>
+                  <input type="date" id="form-next-visit" class="form-control rounded-3 font-monospace">
+                </div>
+              </div>
+              <span class="x-small text-muted mt-1 d-block font-monospace">تلقائياً يقوم النظام بإضافة 28 يوماً للحفاظ على يوم الموعد.</span>
+            </div>
+
+            <div class="mb-3">
+              <label for="form-status" class="form-label small fw-bold text-secondary">حالة المتابعة والاتصال</label>
+              <select id="form-status" class="form-select rounded-3">
+                <option value="منتظم">منتظم</option>
+                <option value="أكد الموعد">أكد الموعد</option>
+                <option value="لم يرد">لم يرد</option>
+                <option value="أجل الموعد">أجل الموعد</option>
+                <option value="متوقف">متوقف</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="form-notes" class="form-label small fw-bold text-secondary">ملاحظات طبية واحتياطات</label>
+              <textarea id="form-notes" class="form-control rounded-3" rows="3" placeholder="اكتب التشخيص، الخطة العلاجية، الحساسية، أو تاريخ الجلسات..."></textarea>
+            </div>
+
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn btn-black-gold rounded-3 py-2.5">حفظ بيانات ومواعيد المريض</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Register Attendance containing the critical +28 Days constraint -->
+  <div class="modal fade" id="attendanceModal" tabindex="-1" aria-labelledby="attendanceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-subtle shadow-lg">
+        <div class="modal-header modal-header-luxury rounded-top-4 py-3">
+          <h5 class="modal-title fw-bold" id="attendanceModalLabel"><i class="bi bi-check-circle-fill text-gold-bright me-1 ml-1"></i> تسجيل حضور المريض الفعلي</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="small text-secondary mb-3">سيقوم هذا الإجراء بإدراج زيارة جديدة وتحديث تاريخ الموعد القادم تلقائياً بمقدار 28 يوماً (+4 أسابيع للالتزام بنفس اليوم الأسبوعي).</p>
+          <form id="attendance-form">
+            <input type="hidden" id="attendance-patient-id">
+            
+            <div class="mb-3">
+              <label class="form-label small fw-bold text-secondary">اسم المريض</label>
+              <input type="text" id="attendance-patient-name-display" class="form-control rounded-3 bg-light" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label for="attendance-date" class="form-label small fw-bold text-secondary">تاريخ الحضور والزيارة الفعلية</label>
+              <input type="date" id="attendance-date" class="form-control rounded-3 font-monospace" required>
+            </div>
+
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn btn-black-gold rounded-3 py-2.5 fw-bold">تسجيل الحضور وحساب الخطوة القادمة</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Edit Visit History Record -->
+  <div class="modal fade" id="editVisitModal" tabindex="-1" aria-labelledby="editVisitModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-subtle shadow-lg">
+        <div class="modal-header modal-header-luxury rounded-top-4 py-3">
+          <h5 class="modal-title fw-bold" id="editVisitModalLabel"><i class="bi bi-pencil-square text-gold-bright me-1 ml-1"></i> تعديل سجل الزيارة</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="edit-visit-form">
+            <input type="hidden" id="edit-visit-patient-id">
+            <input type="hidden" id="edit-visit-index">
+            
+            <div class="mb-3">
+              <label for="edit-visit-date" class="form-label small fw-bold text-secondary">تاريخ الزيارة</label>
+              <input type="date" id="edit-visit-date" class="form-control rounded-3 font-monospace" onchange="autoCalculateEditVisitNext()" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="edit-visit-next-date" class="form-label small fw-bold text-secondary">تاريخ الموعد القادم</label>
+              <input type="date" id="edit-visit-next-date" class="form-control rounded-3 font-monospace" required>
+            </div>
+
+            <div class="d-grid mt-4">
+              <button type="submit" class="btn btn-black-gold rounded-3 py-2.5 fw-bold">حفظ التغييرات وتحديث سجل الحضور</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Import Confirmation Summary Dialog with Overwrite/Merge choices -->
+  <div class="modal fade" id="importConfirmModal" tabindex="-1" aria-labelledby="importConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-subtle shadow-lg">
+        <div class="modal-header modal-header-luxury rounded-top-4 py-3">
+          <h5 class="modal-title fw-bold" id="importConfirmModalLabel">تأكيد عملية استيراد البيانات</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="small text-secondary mb-3">تم تجهيز ملف الاستيراد ويحتوي على <strong id="import-count-raw" class="text-gold-deep fs-5 font-monospace">0</strong> مريض.</p>
+          <p class="small text-muted mb-4">اختر استراتيجية الحفظ للشبكة التلقائية:</p>
+          
+          <div class="d-grid gap-3">
+            <button class="btn btn-gold-soft rounded-3 text-start p-3 d-flex flex-column align-items-start" onclick="confirmImportAction('merge')">
+              <div class="fw-bold fs-6 text-dark"><i class="bi bi-union me-1 ml-1 text-gold-deep"></i> دمج مع البيانات الحالية (Merge)</div>
+              <div class="x-small text-muted text-start mt-1">يقوم بتحديث المرضى الحاملين لنفس رقم الملف وإضافة المرضى الجدد دون حذف غيرهم.</div>
+            </button>
+
+            <button class="btn btn-outline-danger rounded-3 text-start p-3 d-flex flex-column align-items-start" onclick="confirmImportAction('overwrite')">
+              <div class="fw-bold fs-6 text-danger"><i class="bi bi-exclamation-octagon me-1 ml-1"></i> استبدال ومسح كلي (Overwrite)</div>
+              <div class="x-small text-muted text-start mt-1">يقوم بمسح كامل قاعدة البيانات الحالية واستبدالها بنسخة الملف الجديد بالكامل.</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Core App Logic (Vanilla JS) -->
+  <script>
+    // Storage Key
+    const STORAGE_KEY = 'CLASS_DENT_FOLLOWUP_SYSTEM';
+    const LEGACY_STORAGE_KEY = 'Q_DENTAL_FOLLOWUP_SYSTEM';
+
+    // Global App State
+    let patientsState = [];
+    let activeFilter = 'all'; // Current selected filter pill
+    let currentPatientsImport = []; // Holding imported arrays
+
+    // Modals References
+    let patientModal = null;
+    let attendanceModal = null;
+    let editVisitModal = null;
+    let importConfirmModal = null;
+
+    // Days representation mapping
+    const ARABIC_WEEKDAYS = {
+      0: 'الأحد',
+      1: 'الإثنين',
+      2: 'الثلاثاء',
+      3: 'الأربعاء',
+      4: 'الخميس',
+      5: 'الجمعة',
+      6: 'السبت'
+    };
+
+    // Initialize Native elements on startup
+    window.addEventListener('load', () => {
+      // Migrate legacy storage key if present
+      if (!localStorage.getItem(STORAGE_KEY) && localStorage.getItem(LEGACY_STORAGE_KEY)) {
+        localStorage.setItem(STORAGE_KEY, localStorage.getItem(LEGACY_STORAGE_KEY));
+      }
+
+      // 1. Initialise bootstrap modals
+      patientModal = new bootstrap.Modal(document.getElementById('patientModal'));
+      attendanceModal = new bootstrap.Modal(document.getElementById('attendanceModal'));
+      editVisitModal = new bootstrap.Modal(document.getElementById('editVisitModal'));
+      importConfirmModal = new bootstrap.Modal(document.getElementById('importConfirmModal'));
+
+      // 2. Load systems date
+      updateSystemTimeHeader();
+
+      // 3. Seed mock data if localStorage is completely unused
+      seedDemoDataOnFirstRun();
+
+      // 4. Fetch state
+      loadStateFromLocalStorage();
+
+      // 5. Render Filters & Dashboard counters
+      renderFilterPills();
+      renderAllViews();
+
+      // 6. Handle custom modal form submissions
+      document.getElementById('patient-form').addEventListener('submit', handlePatientFormSubmit);
+      document.getElementById('attendance-form').addEventListener('submit', handleAttendanceFormSubmit);
+      document.getElementById('edit-visit-form').addEventListener('submit', handleEditVisitFormSubmit);
+    });
+
+    // Clock display
+    function updateSystemTimeHeader() {
+      const today = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'numeric', day: 'numeric' };
+      document.getElementById('current-system-date').textContent = today.toLocaleDateString('ar-SA', options);
+    }
+
+    // Loader from Storage
+    function loadStateFromLocalStorage() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          patientsState = JSON.parse(raw);
+        } catch (e) {
+          console.error('Error loading JSON storage:', e);
+          patientsState = [];
+        }
+      } else {
+        patientsState = [];
+      }
+    }
+
+    // Save back to LocalStorage
+    function saveStateToLocalStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(patientsState));
+      renderAllViews();
+    }
+
+    // Date Utilities
+    function getTodayStr() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function add28Days(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr);
+      d.setDate(d.getDate() + 28);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function getArabicWeekday(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr);
+      const dayIndex = d.getDay();
+      return ARABIC_WEEKDAYS[dayIndex] || '';
+    }
+
+    function getDaysDiff(dateStr1, dateStr2) {
+      if (!dateStr1 || !dateStr2) return 0;
+      const d1 = new Date(dateStr1);
+      const d2 = new Date(dateStr2);
+      d1.setHours(0,0,0,0);
+      d2.setHours(0,0,0,0);
+      const diffTime = d1 - d2;
+      return Math.round(diffTime / (1000 * 60 * 60 * 24));
+    }
+
+    // Format Arabic string differences
+    function getOverdueText(nextVisitStr) {
+      const today = getTodayStr();
+      const diff = getDaysDiff(today, nextVisitStr);
+      return diff > 0 ? `${diff} يوم` : '0 يوم';
+    }
+
+    // Attended this calendar month
+    function isAttendedThisCalendarMonth(patient) {
+      const today = new Date();
+      const targetYear = today.getFullYear();
+      const targetMonth = today.getMonth(); // 0-11
+      
+      if (!patient.visits || patient.visits.length === 0) return false;
+      return patient.visits.some(v => {
+        const vd = new Date(v.visitDate);
+        return vd.getFullYear() === targetYear && vd.getMonth() === targetMonth;
+      });
+    }
+
+    // Status Styling Colors
+    function getStatusColor(status) {
+      switch (status) {
+        case 'منتظم': return 'var(--primary-color)';
+        case 'أكد الموعد': return 'var(--accent-color)';
+        case 'لم يرد': return 'var(--warning-color)';
+        case 'أجل الموعد': return '#3F3F46';
+        case 'متوقف': return 'var(--danger-color)';
+        default: return '#52525B';
+      }
+    }
+
+    function getStatusClass(status) {
+      switch (status) {
+        case 'منتظم': return 'badge-regular';
+        case 'أكد الموعد': return 'badge-confirmed';
+        case 'لم يرد': return 'badge-no-reply';
+        case 'أجل الموعد': return 'badge-postponed';
+        case 'متوقف': return 'badge-paused';
+        default: return 'bg-secondary';
+      }
+    }
+
+    // Strip characters for links
+    function cleanPhoneDigits(phone) {
+      if (!phone) return '';
+      let cleaned = phone.replace(/\D/g, '');
+      if (cleaned.startsWith('05') && cleaned.length === 10) {
+        cleaned = '966' + cleaned.substring(1);
+      } else if (cleaned.startsWith('5') && cleaned.length === 9) {
+        cleaned = '966' + cleaned;
+      }
+      return cleaned;
+    }
+
+    // Toggle navigation tab views
+    function switchNavTab(tabId, el) {
+      // Deactivate all nav elements
+      document.querySelectorAll('.bottom-nav-item').forEach(btn => btn.classList.remove('active'));
+      // Hide all content areas
+      document.querySelectorAll('.app-view').forEach(view => view.classList.remove('active'));
+
+      // If we clicked a selector
+      if (el) {
+        el.classList.add('active');
+      } else {
+        // Fallback finder
+        const targetBtn = Array.from(document.querySelectorAll('.bottom-nav-item')).find(btn => btn.textContent.includes(tabId === 'home' ? 'الرئيسية' : tabId === 'patients' ? 'المرضى' : tabId === 'tomorrow' ? 'الغد' : 'المتأخرون'));
+        if (targetBtn) targetBtn.classList.add('active');
+      }
+
+      // Show specified view
+      const targetView = document.getElementById(`view-${tabId}`);
+      if (targetView) {
+        targetView.classList.add('active');
+        window.scrollTo(0, 0);
+      }
+    }
+
+    // Dashboard Cards Shortcuts
+    function switchFilterAndNavigate(filterKey) {
+      activeFilter = filterKey;
+      
+      // Highlight correct pill
+      document.querySelectorAll('.pill-btn').forEach(btn => {
+        if (btn.dataset.filter === filterKey) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Switch screen to Patients directory
+      switchNavTab('patients', null);
+      
+      // Update heading title & lists
+      updateActiveFilterDisplay();
+      renderPatientsList();
+    }
+
+    // Render Dynamic Filters Pill Panel
+    function renderFilterPills() {
+      const parent = document.getElementById('filter-pills');
+      if (!parent) return;
+
+      const pills = [
+        { label: 'الكل', key: 'all' },
+        { label: 'الغد', key: 'tomorrow' },
+        { label: 'بعد غد', key: 'after-tomorrow' },
+        { label: 'اليوم الثالث', key: 'third-day' },
+        { label: 'المتأخرون', key: 'overdue' },
+        { label: 'حضور هذا الشهر', key: 'attended-current-month' },
+        { label: 'منتظم', key: 'منتظم' },
+        { label: 'أكد الموعد', key: 'أكد الموعد' },
+        { label: 'لم يرد', key: 'لم يرد' },
+        { label: 'أجل الموعد', key: 'أجل الموعد' },
+        { label: 'متوقف', key: 'متوقف' }
+      ];
+
+      parent.innerHTML = pills.map(p => `
+        <button class="pill-btn ${activeFilter === p.key ? 'active' : ''}" 
+                data-filter="${p.key}" 
+                onclick="setFilterActive('${p.key}')">
+          ${p.label}
+        </button>
+      `).join('');
+    }
+
+    function setFilterActive(key) {
+      activeFilter = key;
+      document.querySelectorAll('.pill-btn').forEach(btn => {
+        if (btn.dataset.filter === key) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      updateActiveFilterDisplay();
+      renderPatientsList();
+    }
+
+    function updateActiveFilterDisplay() {
+      const activeBtn = Array.from(document.querySelectorAll('.pill-btn')).find(btn => btn.dataset.filter === activeFilter);
+      if (activeBtn) {
+        document.getElementById('active-filter-title').textContent = `تصفية النشط: ${activeBtn.textContent.trim()}`;
+      }
+    }
+
+    // Master render function for widgets and screens
+    function renderAllViews() {
+      renderStatsDashboard();
+      renderPatientsList();
+      renderTomorrowPage();
+      renderOverduePage();
+    }
+
+    // 1. Render Home Dashboard Counters
+    function renderStatsDashboard() {
+      const today = getTodayStr();
+
+      let total = patientsState.length;
+      let tomorrowCount = 0;
+      let afterTomorrowCount = 0;
+      let thirdDayCount = 0;
+      let overdueCount = 0;
+      let attendedThisMonthCount = 0;
+
+      patientsState.forEach(p => {
+        const diff = getDaysDiff(p.nextVisit, today);
+        if (diff === 1) tomorrowCount++;
+        else if (diff === 2) afterTomorrowCount++;
+        else if (diff === 3) thirdDayCount++;
+
+        // Overdue: Current Date > Next Visit + 7 Days
+        const overdueDiff = getDaysDiff(today, p.nextVisit);
+        if (overdueDiff > 7) overdueCount++;
+
+        // Attended this calendar month
+        if (isAttendedThisCalendarMonth(p)) {
+          attendedThisMonthCount++;
+        }
+      });
+
+      // Bind to DOM
+      document.getElementById('stat-total-patients').textContent = total;
+      document.getElementById('stat-tomorrow-patients').textContent = tomorrowCount;
+      document.getElementById('stat-after-tomorrow-patients').textContent = afterTomorrowCount;
+      document.getElementById('stat-third-day-patients').textContent = thirdDayCount;
+      document.getElementById('stat-overdue-patients').textContent = overdueCount;
+      document.getElementById('stat-attended-month').textContent = attendedThisMonthCount;
+    }
+
+    // Filter array based on search and selected active pill
+    function getFilteredPatients() {
+      const query = document.getElementById('patient-search-input').value.trim().toLowerCase();
+      const today = getTodayStr();
+
+      return patientsState.filter(p => {
+        // Search condition
+        const matchesQuery = !query || 
+          p.fullName.toLowerCase().includes(query) ||
+          p.fileNumber.includes(query) ||
+          p.mobileNumber.includes(query);
+
+        if (!matchesQuery) return false;
+
+        // Pill filter condition
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'tomorrow') return getDaysDiff(p.nextVisit, today) === 1;
+        if (activeFilter === 'after-tomorrow') return getDaysDiff(p.nextVisit, today) === 2;
+        if (activeFilter === 'third-day') return getDaysDiff(p.nextVisit, today) === 3;
+        if (activeFilter === 'overdue') return getDaysDiff(today, p.nextVisit) > 7;
+        if (activeFilter === 'attended-current-month') return isAttendedThisCalendarMonth(p);
+        
+        // Exact status option matching
+        return p.status === activeFilter;
+      });
+    }
+
+    // 2. Render main Patient Cards list
+    function renderPatientsList() {
+      const container = document.getElementById('patient-cards-list');
+      if (!container) return;
+
+      const filtered = getFilteredPatients();
+      document.getElementById('active-filter-count').textContent = `${filtered.length} مريض`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-5 bg-white rounded-4 border p-4 shadow-sm text-muted">
+            <i class="bi bi-people fs-1 text-light"></i>
+            <p class="mt-2 mb-0 fw-semibold">لا يوجد مرضى متوافقين مع شروط التصفية والبحث حالياً</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const cleanPhone = cleanPhoneDigits(p.mobileNumber);
+        const lastVisitWd = p.lastVisit ? getArabicWeekday(p.lastVisit) : '';
+        const nextVisitWd = p.nextVisit ? getArabicWeekday(p.nextVisit) : '';
+        const badgeClass = getStatusClass(p.status);
+
+        return `
+          <div class="card patient-card mb-3 p-3 shadow-sm rounded-4 bg-white">
+            <div class="d-flex justify-content-between align-items-center mb-2.5">
+              <span class="badge ${badgeClass} rounded-3 px-3 py-1.5 fs-7 fw-semibold">
+                ${p.status}
+              </span>
+              <span class="text-secondary small fw-medium">
+                ملف رقم: <strong class="font-monospace text-dark bg-gold-soft border-gold px-2 py-0.5 rounded-2">${p.fileNumber}</strong>
+              </span>
+            </div>
+            
+            <h5 class="fw-bold text-dark mb-1">${p.fullName}</h5>
+            
+            <div class="d-flex align-items-center gap-2 text-secondary small mb-3">
+              <i class="bi bi-telephone text-gold-deep" style="transform: scaleX(-1);"></i>
+              <span class="font-monospace">${p.mobileNumber}</span>
+              ${p.notes ? '<span class="text-danger fw-semibold" style="font-size: 0.72rem;">· ملاحظات طبية</span>' : ''}
+            </div>
+
+            <div class="p-2.5 rounded-3 mb-3 text-secondary border-subtle" style="font-size: 0.8rem; background-color: #FAFAFA;">
+              <div class="row text-center g-1">
+                <div class="col-6 border-end border-secondary-subtle">
+                  <span class="text-muted small">آخر زيارة</span>
+                  <div class="fw-bold text-dark font-monospace m-0.5">${p.lastVisit || 'لا يوجد'}</div>
+                  <span class="x-small text-muted">${lastVisitWd}</span>
+                </div>
+                <div class="col-6">
+                  <span class="text-gold-deep small fw-semibold">الموعد القادم</span>
+                  <div class="fw-bold text-dark font-monospace m-0.5">${p.nextVisit || 'لا يوجد'}</div>
+                  <span class="x-small text-gold-deep fw-semibold">${nextVisitWd}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions Panel -->
+            <div class="row row-cols-3 g-2">
+              <div class="col">
+                <a href="https://wa.me/${cleanPhone}" target="_blank" class="btn whatsapp-btn btn-sm w-100 rounded-3 text-white fw-bold">
+                  <i class="bi bi-whatsapp me-1 ml-1"></i> واتساب
+                </a>
+              </div>
+              <div class="col">
+                <a href="tel:${cleanPhone}" class="btn btn-outline-black btn-sm w-100 rounded-3">
+                  <i class="bi bi-telephone-fill me-1 ml-1" style="transform: scaleX(-1);"></i> اتصال
+                </a>
+              </div>
+              <div class="col">
+                <button onclick="openPatientProfile('${p.id}')" class="btn btn-gold-soft btn-sm w-100 rounded-3">
+                  <i class="bi bi-person-circle me-1 ml-1 text-gold-deep"></i> الملف
+                </button>
+              </div>
+              <div class="col-12 mt-2">
+                <div class="d-flex gap-2">
+                  <button onclick="openRegisterAttendanceModal('${p.id}')" class="btn btn-black-gold btn-sm flex-fill rounded-3">
+                    <i class="bi bi-check2-circle me-1 ml-1"></i> تسجيل حضور (+28 يوم)
+                  </button>
+                  <div class="dropdown">
+                    <button class="btn btn-outline-black btn-sm rounded-3" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="min-width: 44px; height: 44px;">
+                      <i class="bi bi-three-dots-vertical"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-subtle p-2 text-end rounded-3">
+                      <li>
+                        <button class="dropdown-item py-2" onclick="editPatient('${p.id}')">
+                          <i class="bi bi-pencil-square text-gold-deep me-2 ml-2"></i> تعديل البيانات
+                        </button>
+                      </li>
+                      <li>
+                        <button class="dropdown-item py-2 text-danger fw-bold" onclick="deletePatient('${p.id}')">
+                          <i class="bi bi-trash3-fill me-2 ml-2"></i> حذف المريض
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 3. Render Tomorrow Page View
+    function renderTomorrowPage() {
+      const container = document.getElementById('tomorrow-cards-list');
+      if (!container) return;
+
+      const today = getTodayStr();
+      const tomorrowList = patientsState.filter(p => getDaysDiff(p.nextVisit, today) === 1);
+
+      if (tomorrowList.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-5 bg-white rounded-4 border-subtle p-4 shadow-sm text-secondary">
+            <i class="bi bi-moon-stars fs-1 text-gold-deep"></i>
+            <p class="mt-2 mb-0 fw-bold">لا يوجد مرضى لديهم موعد غداً في النظام</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = tomorrowList.map(p => `
+        <div class="card border-gold shadow-sm rounded-4 p-3 mb-3 bg-white">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge ${getStatusClass(p.status)} rounded-3 px-3 py-1">${p.status}</span>
+            <span class="text-secondary small">ملف: <strong class="font-monospace text-dark">${p.fileNumber}</strong></span>
+          </div>
+          <h6 class="fw-bold text-dark fs-5 mb-1">${p.fullName}</h6>
+          <p class="small text-muted font-monospace mb-3"><i class="bi bi-telephone text-gold-deep" style="transform: scaleX(-1);"></i> ${p.mobileNumber}</p>
+          
+          <div class="d-flex gap-2">
+            <a href="https://wa.me/${cleanPhoneDigits(p.mobileNumber)}" target="_blank" class="btn whatsapp-btn btn-sm flex-fill rounded-3 text-white fw-bold">
+              <i class="bi bi-whatsapp me-1 ml-1"></i> تذكير بالواتساب
+            </a>
+            <a href="tel:${cleanPhoneDigits(p.mobileNumber)}" class="btn btn-outline-black btn-sm flex-fill rounded-3">
+              <i class="bi bi-telephone-fill me-1 ml-1" style="transform: scaleX(-1);"></i> اتصال سريع
+            </a>
+            <button onclick="openRegisterAttendanceModal('${p.id}')" class="btn btn-black-gold btn-sm px-3 rounded-3">
+              <i class="bi bi-check2 me-1 ml-1"></i> حضور
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 4. Render Overdue Page View
+    function renderOverduePage() {
+      const container = document.getElementById('overdue-cards-list');
+      if (!container) return;
+
+      const today = getTodayStr();
+      // Definition: Patient is overdue if Current Date > Next Visit + 7 Days (overdueDiff > 7)
+      const overdueList = patientsState.filter(p => getDaysDiff(today, p.nextVisit) > 7);
+
+      if (overdueList.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-5 bg-white rounded-4 border-gold p-4 shadow-sm text-dark">
+            <i class="bi bi-shield-check fs-1 text-gold-deep"></i>
+            <p class="mt-2 mb-0 fw-bold">ممتاز! جميع المتابعات منتظمة وتأخيرها أقل من الحد المسموح</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = overdueList.map(p => {
+        const daysOverdue = getDaysDiff(today, p.nextVisit);
+        const cleanPhone = cleanPhoneDigits(p.mobileNumber);
+        return `
+          <div class="card shadow-sm rounded-4 p-3 mb-3 bg-white" style="border: 1px solid #FECACA;">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-danger rounded-3 px-3 py-1 text-white">متأخر عن متابعته</span>
+              <span class="text-danger small fw-bold">تأخير: ${daysOverdue} يوم</span>
+            </div>
+            <h6 class="fw-bold text-dark fs-5 mb-1">${p.fullName}</h6>
+            <div class="text-secondary small font-monospace d-flex justify-content-between mb-3 border-bottom pb-2">
+              <span>ملف: ${p.fileNumber}</span>
+              <span>الموعد الأصلي: ${p.nextVisit} (${getArabicWeekday(p.nextVisit)})</span>
+            </div>
+            
+            <div class="d-flex gap-2">
+              <a href="https://wa.me/${cleanPhone}" target="_blank" class="btn whatsapp-btn btn-sm flex-fill rounded-3 text-white fw-bold">
+                <i class="bi bi-whatsapp me-1 ml-1"></i> تذكير عاجل
+              </a>
+              <a href="tel:${cleanPhone}" class="btn btn-outline-danger btn-sm flex-fill rounded-3 fw-semibold">
+                <i class="bi bi-telephone-fill me-1 ml-1" style="transform: scaleX(-1);"></i> اتصال
+              </a>
+              <button onclick="openRegisterAttendanceModal('${p.id}')" class="btn btn-black-gold btn-sm px-3 rounded-3">
+                <i class="bi bi-check2-circle me-1 ml-1"></i> حضور
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Modal Control: Auto calculate Next visit date (+28 Days rule exactly)
+    function autoCalculateNextVisitDate() {
+      const lastVisitInput = document.getElementById('form-last-visit').value;
+      if (lastVisitInput) {
+        document.getElementById('form-next-visit').value = add28Days(lastVisitInput);
+      }
+    }
+
+    // Patient Form Create/Update submit handler
+    function openNewPatientModal() {
+      document.getElementById('patient-form').reset();
+      document.getElementById('edit-patient-id').value = '';
+      document.getElementById('patientModalLabel').textContent = 'إضافة مريض جديد بالعيادة';
+      
+      // Default dates to today & +28 respectively
+      const today = getTodayStr();
+      document.getElementById('form-last-visit').value = today;
+      document.getElementById('form-next-visit').value = add28Days(today);
+      
+      patientModal.show();
+    }
+
+    function handlePatientFormSubmit(e) {
+      e.preventDefault();
+
+      const patientId = document.getElementById('edit-patient-id').value;
+      const fileNumber = document.getElementById('form-file-number').value.trim();
+      const fullName = document.getElementById('form-full-name').value.trim();
+      const mobileNumber = document.getElementById('form-mobile-number').value.trim();
+      const notes = document.getElementById('form-notes').value.trim();
+      const status = document.getElementById('form-status').value;
+      const lastVisit = document.getElementById('form-last-visit').value;
+      const nextVisit = document.getElementById('form-next-visit').value;
+
+      // Basic protection for duplicates
+      const isDuplicateFile = patientsState.some(p => p.fileNumber === fileNumber && p.id !== patientId);
+      if (isDuplicateFile) {
+        alert('رقم الملف الطبي هذا مسجل بالفعل لمريض آخر بالعيادة.');
+        return;
+      }
+
+      if (patientId) {
+        // Edit existing path
+        const idx = patientsState.findIndex(p => p.id === patientId);
+        if (idx !== -1) {
+          const oldVisits = patientsState[idx].visits || [];
+          
+          // If they changed Last/Next visit manually, verify or update the visits list
+          // We can append a record if dates differ from last historic record
+          if (oldVisits.length === 0 || oldVisits[0].visitDate !== lastVisit) {
+            oldVisits.unshift({
+              id: `v-${Date.now()}`,
+              visitDate: lastVisit,
+              nextVisitDate: nextVisit,
+              weekday: getArabicWeekday(lastVisit)
+            });
+          }
+
+          patientsState[idx] = {
+            ...patientsState[idx],
+            fileNumber,
+            fullName,
+            mobileNumber,
+            notes,
+            status,
+            lastVisit,
+            nextVisit,
+            visits: oldVisits
+          };
+          
+          syncPatientFromVisits(patientsState[idx]);
+        }
+      } else {
+        // Add new path
+        const newPatient = {
+          id: `p-${Date.now()}`,
+          fileNumber,
+          fullName,
+          mobileNumber,
+          notes,
+          status,
+          lastVisit,
+          nextVisit,
+          visits: lastVisit ? [{
+            id: `v-${Date.now()}`,
+            visitDate: lastVisit,
+            nextVisitDate: nextVisit || add28Days(lastVisit),
+            weekday: getArabicWeekday(lastVisit)
+          }] : []
+        };
+        patientsState.push(newPatient);
+      }
+
+      saveStateToLocalStorage();
+      patientModal.hide();
+    }
+
+    function editPatient(id) {
+      const p = patientsState.find(pt => pt.id === id);
+      if (!p) return;
+
+      document.getElementById('edit-patient-id').value = p.id;
+      document.getElementById('form-file-number').value = p.fileNumber;
+      document.getElementById('form-full-name').value = p.fullName;
+      document.getElementById('form-mobile-number').value = p.mobileNumber;
+      document.getElementById('form-notes').value = p.notes || '';
+      document.getElementById('form-status').value = p.status;
+      document.getElementById('form-last-visit').value = p.lastVisit || '';
+      document.getElementById('form-next-visit').value = p.nextVisit || '';
+
+      document.getElementById('patientModalLabel').textContent = 'تعديل ملف ومواعيد المريض';
+      patientModal.show();
+    }
+
+    function deletePatient(id) {
+      const p = patientsState.find(pt => pt.id === id);
+      if (!p) return;
+
+      if (confirm(`هل أنت متأكد تماماً من رغبتك في حذف ملف المريض (${p.fullName}) وكامل سجل زياراته؟ لا يمكن التراجع عن هذه الخطوة!`)) {
+        patientsState = patientsState.filter(pt => pt.id !== id);
+        saveStateToLocalStorage();
+        closePatientProfile();
+      }
+    }
+
+    // Modal Control: Register Attendance (+28 Days rule strictly enforced)
+    function openRegisterAttendanceModal(id) {
+      const p = patientsState.find(pt => pt.id === id);
+      if (!p) return;
+
+      document.getElementById('attendance-patient-id').value = p.id;
+      document.getElementById('attendance-patient-name-display').value = p.fullName;
+      document.getElementById('attendance-date').value = getTodayStr(); // Defaults to Today
+
+      attendanceModal.show();
+    }
+
+    function handleAttendanceFormSubmit(e) {
+      e.preventDefault();
+
+      const patientId = document.getElementById('attendance-patient-id').value;
+      const attendanceDate = document.getElementById('attendance-date').value;
+      const calculatedNextVisit = add28Days(attendanceDate); // Strictly +28 days
+
+      const pIdx = patientsState.findIndex(p => p.id === patientId);
+      if (pIdx !== -1) {
+        const patient = patientsState[pIdx];
+        if (!patient.visits) patient.visits = [];
+
+        // Build new visit record
+        const newVisit = {
+          id: `v-${Date.now()}`,
+          visitDate: attendanceDate,
+          nextVisitDate: calculatedNextVisit,
+          weekday: getArabicWeekday(attendanceDate)
+        };
+
+        // Insert at index 0 (newest first)
+        patient.visits.unshift(newVisit);
+
+        // Sync metadata
+        syncPatientFromVisits(patient);
+        
+        // Auto set status back to منتظم if they attend! Or they can change it later
+        patient.status = 'منتظم';
+
+        saveStateToLocalStorage();
+        attendanceModal.hide();
+
+        // Refresh single profile if open
+        if (document.getElementById('patient-profile-overlay').classList.contains('active')) {
+          renderPatientProfileData(patient.id);
+        }
+      }
+    }
+
+    // Sync last visit and next visit from the history array sorted descendingly
+    function syncPatientFromVisits(patient) {
+      if (patient.visits && patient.visits.length > 0) {
+        // Sort visits descending
+        patient.visits.sort((a,b) => new Date(b.visitDate) - new Date(a.visitDate));
+        
+        const latest = patient.visits[0];
+        patient.lastVisit = latest.visitDate;
+        patient.nextVisit = latest.nextVisitDate;
+      }
+    }
+
+    // 5. Patient Profile dedicated semi-fullscreen view
+    function openPatientProfile(id) {
+      const p = patientsState.find(pt => pt.id === id);
+      if (!p) return;
+
+      renderPatientProfileData(id);
+
+      // Show overlay
+      document.getElementById('patient-profile-overlay').classList.add('active');
+    }
+
+    function closePatientProfile() {
+      document.getElementById('patient-profile-overlay').classList.remove('active');
+    }
+
+    function renderPatientProfileData(id) {
+      const p = patientsState.find(pt => pt.id === id);
+      if (!p) return;
+
+      // Metadata bind
+      document.getElementById('profile-patient-name').textContent = p.fullName;
+      document.getElementById('profile-file-number').textContent = `رقم الملف: ${p.fileNumber}`;
+      
+      const statusBadge = document.getElementById('profile-status-badge');
+      statusBadge.textContent = p.status;
+      statusBadge.className = `badge rounded-3 px-3 py-1.5 fs-7 ${getStatusClass(p.status)}`;
+      
+      const cleanPhone = cleanPhoneDigits(p.mobileNumber);
+      document.getElementById('profile-whatsapp-a').href = `https://wa.me/${cleanPhone}`;
+      document.getElementById('profile-phone-a').href = `tel:${cleanPhone}`;
+
+      document.getElementById('profile-notes-content').textContent = p.notes || 'لا توجد ملاحظات طبية خاصة مسجلة في ملف المريض حالياً.';
+
+      // Dates card
+      document.getElementById('profile-last-visit').textContent = p.lastVisit || 'لا يوجد';
+      document.getElementById('profile-last-visit-weekday').textContent = p.lastVisit ? getArabicWeekday(p.lastVisit) : '';
+      document.getElementById('profile-next-visit').textContent = p.nextVisit || 'لا يوجد';
+      document.getElementById('profile-next-visit-weekday').textContent = p.nextVisit ? getArabicWeekday(p.nextVisit) : '';
+
+      // Direct actions links within profile screen
+      document.getElementById('profile-edit-meta-btn').onclick = () => {
+        editPatient(p.id);
+      };
+      
+      document.getElementById('profile-add-attendance-btn').onclick = () => {
+        openRegisterAttendanceModal(p.id);
+      };
+
+      // Table/History list render
+      const historyContainer = document.getElementById('profile-visits-timeline-list');
+      if (!p.visits || p.visits.length === 0) {
+        historyContainer.innerHTML = `
+          <div class="text-center py-4 bg-white rounded-3 border-subtle text-muted small">
+            لا تتوفر زيارات مسجلة سابقة في الجدول حالياً.
+          </div>
+        `;
+        return;
+      }
+
+      historyContainer.innerHTML = p.visits.map((v, index) => `
+        <div class="card rounded-3 border-subtle bg-white mb-2 p-3 shadow-sm">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="fw-bold text-dark font-monospace small"><i class="bi bi-calendar-check text-success"></i> زيارة: ${v.visitDate}</span>
+            <span class="x-small text-muted font-monospace">${v.weekday || getArabicWeekday(v.visitDate)}</span>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-2.5 pb-2 border-bottom border-light">
+            <span class="text-gold-deep small fw-semibold"><i class="bi bi-calendar-plus text-gold-deep"></i> الموعد القادم: ${v.nextVisitDate}</span>
+            <span class="x-small text-dark fw-bold font-monospace">${getArabicWeekday(v.nextVisitDate)}</span>
+          </div>
+          
+          <div class="d-flex gap-2 justify-content-end">
+            <button class="btn btn-gold-soft btn-sm rounded-2 py-1 px-2.5" onclick="editVisitRecord('${p.id}', ${index})" style="min-height: 36px;">
+              <i class="bi bi-pencil small text-gold-deep me-1 ml-1"></i> تعديل
+            </button>
+            <button class="btn btn-light btn-sm rounded-2 py-1 px-2.5 border-subtle text-danger" onclick="deleteVisitRecord('${p.id}', ${index})" style="min-height: 36px;">
+              <i class="bi bi-trash small text-danger me-1 ml-1"></i> حذف
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Historical Visit edit handlers
+    function editVisitRecord(patientId, visitIndex) {
+      const p = patientsState.find(pt => pt.id === patientId);
+      if (!p || !p.visits || !p.visits[visitIndex]) return;
+
+      const v = p.visits[visitIndex];
+      document.getElementById('edit-visit-patient-id').value = patientId;
+      document.getElementById('edit-visit-index').value = visitIndex;
+      document.getElementById('edit-visit-date').value = v.visitDate;
+      document.getElementById('edit-visit-next-date').value = v.nextVisitDate;
+
+      editVisitModal.show();
+    }
+
+    function autoCalculateEditVisitNext() {
+      const visitDate = document.getElementById('edit-visit-date').value;
+      if (visitDate) {
+        document.getElementById('edit-visit-next-date').value = add28Days(visitDate);
+      }
+    }
+
+    function handleEditVisitFormSubmit(e) {
+      e.preventDefault();
+
+      const patientId = document.getElementById('edit-visit-patient-id').value;
+      const visitIndex = parseInt(document.getElementById('edit-visit-index').value);
+      const visitDate = document.getElementById('edit-visit-date').value;
+      const nextVisitDate = document.getElementById('edit-visit-next-date').value;
+
+      const pIdx = patientsState.findIndex(pt => pt.id === patientId);
+      if (pIdx !== -1) {
+        const patient = patientsState[pIdx];
+        if (patient.visits && patient.visits[visitIndex]) {
+          patient.visits[visitIndex] = {
+            ...patient.visits[visitIndex],
+            visitDate,
+            nextVisitDate,
+            weekday: getArabicWeekday(visitDate)
+          };
+
+          // Recalculate patient main stats
+          syncPatientFromVisits(patient);
+          saveStateToLocalStorage();
+          editVisitModal.hide();
+          renderPatientProfileData(patientId);
+        }
+      }
+    }
+
+    function deleteVisitRecord(patientId, visitIndex) {
+      const pIdx = patientsState.findIndex(pt => pt.id === patientId);
+      if (pIdx === -1) return;
+
+      const patient = patientsState[pIdx];
+      if (!patient.visits || !patient.visits[visitIndex]) return;
+
+      if (confirm('هل ترغب فعلاً في حذف هذا السجل المحدد للزيارة؟ سيقوم النظام بتحديث تاريخ آخر زيارة للمريض بناءً على السجلات المتبقية.')) {
+        patient.visits.splice(visitIndex, 1);
+        syncPatientFromVisits(patient);
+        saveStateToLocalStorage();
+        renderPatientProfileData(patientId);
+      }
+    }
+
+    // --- IMPORT / EXPORT LOGIC WITH RESILIENCE ---
+
+    // 1. Export Excel using XLSX
+    function exportToExcel() {
+      if (patientsState.length === 0) {
+        alert('لا توجد بيانات مرضى متاحة للتصدير حالياً بالعيادة.');
+        return;
+      }
+
+      // Format Sheet 1: Patients Index
+      const patientsData = patientsState.map(p => ({
+        'رقم الملف': p.fileNumber,
+        'الاسم الكامل': p.fullName,
+        'رقم الجوال': p.mobileNumber,
+        'الحالة': p.status,
+        'تاريخ آخر زيارة': p.lastVisit,
+        'تاريخ الموعد القادم': p.nextVisit,
+        'ملاحظات طبية واحتياطات': p.notes || ''
+      }));
+
+      // Format Sheet 2: Visits history Index
+      const visitsData = [];
+      patientsState.forEach(p => {
+        if (p.visits && p.visits.length > 0) {
+          p.visits.forEach(v => {
+            visitsData.push({
+              'رقم مريض العيادة': p.fileNumber,
+              'الاسم الكامل للمريض': p.fullName,
+              'تاريخ الزيارة والحضور': v.visitDate,
+              'يوم الزيارة': v.weekday || getArabicWeekday(v.visitDate),
+              'الموعد القادم المجدول': v.nextVisitDate
+            });
+          });
+        }
+      });
+
+      const workbook = XLSX.utils.book_new();
+      
+      const wsPatients = XLSX.utils.json_to_sheet(patientsData);
+      const wsVisits = XLSX.utils.json_to_sheet(visitsData);
+
+      XLSX.utils.book_append_sheet(workbook, wsPatients, 'كتالوج المرضى');
+      XLSX.utils.book_append_sheet(workbook, wsVisits, 'أرشيف الزيارات والمتابعات');
+
+      XLSX.writeFile(workbook, `Class_Dent_FollowUp_Archive_${getTodayStr()}.xlsx`);
+    }
+
+    // 2. Import Excel
+    function handleExcelImport(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const rawBin = new Uint8Array(evt.target.result);
+          const workbook = XLSX.read(rawBin, { type: 'array' });
+
+          // Expect sheet 1 as Patients
+          const firstSheetName = workbook.SheetNames[0];
+          const rawPatients = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheetName]);
+
+          // Optional sheet 2 as Visits
+          let rawVisits = [];
+          if (workbook.SheetNames.length > 1) {
+            const secondSheetName = workbook.SheetNames[1];
+            rawVisits = XLSX.utils.sheet_to_json(workbook.Sheets[secondSheetName]);
+          }
+
+          if (rawPatients.length === 0) {
+            alert('ملف Excel لا يحتوي على أي حقول مرضى صالحة بالقراءة.');
+            return;
+          }
+
+          // Build Patients object list robustly
+          currentPatientsImport = rawPatients.map((rp, idx) => {
+            const fileNoRaw = rp['رقم الملف'] || rp['File Number'] || rp['رقم مريض العيادة'] || rp['ملف رقم'] || `9${10+idx}`;
+            const fileNo = String(fileNoRaw).trim();
+            const fullName = String(rp['الاسم الكامل'] || rp['مريض غير اسمي'] || rp['الاسم'] || rp['Name'] || 'مريض افتراضي');
+            const mobile = String(rp['رقم الجوال'] || rp['رقم الهاتف'] || rp['الجوال'] || rp['الهاتف'] || rp['Mobile'] || rp['Phone'] || '');
+            const status = rp['الحالة'] || rp['Status'] || 'منتظم';
+            const lastVisit = rp['تاريخ آخر زيارة'] || rp['آخر زيارة'] || rp['Last Visit'] || '';
+            const nextVisit = rp['تاريخ الموعد القادم'] || rp['الموعد القادم'] || rp['Next Visit'] || '';
+            const notes = rp['ملاحظات طبية واحتياطات'] || rp['الملاحظات'] || rp['Notes'] || '';
+
+            // Match visits
+            const matchingVisits = rawVisits
+              .filter(rv => String(rv['رقم مريض العيادة'] || rv['رقم الملف'] || rv['اسم رقم'] || '').trim() === fileNo)
+              .map((rv, vIdx) => ({
+                id: `v-imp-${idx}-${vIdx}-${Date.now()}`,
+                visitDate: rv['تاريخ الزيارة والحضور'] || rv['تاريخ الزيارة'] || rv['Visit Date'] || '',
+                nextVisitDate: rv['الموعد القادم المجدول'] || rv['الموعد القادم'] || rv['Next Visit Date'] || '',
+                weekday: rv['يوم الزيارة'] || rv['اليوم'] || getArabicWeekday(rv['تاريخ الزيارة والحضور'] || '')
+              }));
+
+            // High resilience fallback: synthesize initial visit if missing
+            if (matchingVisits.length === 0 && lastVisit) {
+              matchingVisits.push({
+                id: `v-imp-resilience-${idx}-${Date.now()}`,
+                visitDate: lastVisit,
+                nextVisitDate: nextVisit || add28Days(lastVisit),
+                weekday: getArabicWeekday(lastVisit)
+              });
+            }
+
+            return {
+              id: `p-imp-${idx}-${Date.now()}-${Math.floor(Math.random()*1000)}`,
+              fileNumber: fileNo,
+              fullName: fullName.trim(),
+              mobileNumber: mobile.trim(),
+              notes: notes.trim(),
+              status: status.trim(),
+              lastVisit: lastVisit,
+              nextVisit: nextVisit || (lastVisit ? add28Days(lastVisit) : ''),
+              visits: matchingVisits
+            };
+          });
+
+          // Show confirmation modal
+          document.getElementById('import-count-raw').textContent = currentPatientsImport.length;
+          importConfirmModal.show();
+
+        } catch (err) {
+          console.error('Core Excel Import Crash:', err);
+          alert('حدث خطأ فني أثناء تفكيك وقراءة ملف Excel. تأكد من تطابق العناوين.');
+        }
+
+        // Reset input value to allow uploading same file repeatedly
+        e.target.value = '';
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    // 3. Export JSON Raw Backup
+    function exportJSONBackup() {
+      if (patientsState.length === 0) {
+        alert('لا تتوفر ملفات مرضى لتصدير النسخة الاحتياطية حالياً.');
+        return;
+      }
+      const dataStr = JSON.stringify(patientsState, null, 2);
+      const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+      
+      const exportFileDefaultName = `Class_Dent_Raw_Backup_${getTodayStr()}.json`;
+      
+      const linkElement = document.createElement('a');
+      linkElement.setAttribute('href', dataUri);
+      linkElement.setAttribute('download', exportFileDefaultName);
+      linkElement.click();
+    }
+
+    // 4. Import JSON Raw Backup
+    function handleJSONImport(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          if (Array.isArray(parsed)) {
+            // Basic checking
+            const passes = parsed.every(p => p.fileNumber && p.fullName && Array.isArray(p.visits || []));
+            if (passes) {
+              currentPatientsImport = parsed;
+              document.getElementById('import-count-raw').textContent = currentPatientsImport.length;
+              importConfirmModal.show();
+            } else {
+              alert('عفواً، بنية مستند JSON المنسوخ غير متطابقة مع نموذج العيادة.');
+            }
+          } else {
+            alert('يجب ملف الاستيراد أن يحتوي على مصفوفة بيانات مرضى صحيحة.');
+          }
+        } catch (err) {
+          alert('فشل ترجمة ملف JSON بنجاح.');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // Import Execution Strategies (Merge vs Overwrite)
+    function confirmImportAction(strategy) {
+      if (!currentPatientsImport || currentPatientsImport.length === 0) {
+        alert('لا تتوفر مصفوفة بيانات مستوردة.');
+        importConfirmModal.hide();
+        return;
+      }
+
+      if (strategy === 'overwrite') {
+        if (confirm('تحذير نهائي: هل ترغب حقاً في استبدال البيانات الكلية الحالية؟ سيتم مسح جميع المرضى الحاليين من الذاكرة المحلية!')) {
+          patientsState = currentPatientsImport;
+          saveStateToLocalStorage();
+          importConfirmModal.hide();
+          alert('تم إعادة تعيين قاعدة المتابعة وحفظ المستند بالكامل بنجاح!');
+        }
+      } else if (strategy === 'merge') {
+        // Merge strategy based on unique FileNumber
+        currentPatientsImport.forEach(impP => {
+          const matchedIdx = patientsState.findIndex(pt => pt.fileNumber === impP.fileNumber);
+          if (matchedIdx !== -1) {
+            // Overwrite details while keeping or union the historic records safely
+            const targetPatient = patientsState[matchedIdx];
+            
+            // Union visits based on visitDate duplicates prevention
+            const mergedVisits = [...(targetPatient.visits || [])];
+            (impP.visits || []).forEach(v => {
+              if (!mergedVisits.some(ex => ex.visitDate === v.visitDate)) {
+                mergedVisits.push(v);
+              }
+            });
+
+            patientsState[matchedIdx] = {
+              ...targetPatient,
+              fullName: impP.fullName,
+              mobileNumber: impP.mobileNumber || targetPatient.mobileNumber,
+              notes: impP.notes || targetPatient.notes,
+              status: impP.status || targetPatient.status,
+              visits: mergedVisits
+            };
+            syncPatientFromVisits(patientsState[matchedIdx]);
+          } else {
+            // append new patient
+            patientsState.push(impP);
+          }
+        });
+
+        saveStateToLocalStorage();
+        importConfirmModal.hide();
+        alert('تمت تسوية ودمج بيانات المرضى وسجلات الحضور بنجاح!');
+      }
+
+      // Switch view to Patients list and refresh
+      switchNavTab('patients', null);
+    }
+
+    // Reset All System Data
+    function clearSystemData() {
+      if (confirm('تنبيه خطير جداً: هل تود فعلاً حذف وحذف كل ما تم تسجيله وقاعدة بيانات المرضى بالمتابعة؟ سيؤدي ذلك لمحو التخزين المحلي بالكامل!')) {
+        patientsState = [];
+        saveStateToLocalStorage();
+        alert('تم مسح وإفراغ النظام بالكامل.');
+      }
+    }
+
+    // Seed Demo Data
+    function triggerSeedMockData() {
+      if (confirm('هل ترغب في تهيئة النظام وتنزيل بيانات المرضى ومواعيد المتابعة التجريبية لغرض العرض والاختبار السريع؟')) {
+        localStorage.removeItem(STORAGE_KEY);
+        seedDemoDataOnFirstRun();
+        loadStateFromLocalStorage();
+        renderAllViews();
+        alert('تم تعبئة النظام بـ 7 ملفات مرضى تجريبية متكاملة بجدولة المواعيد!');
+      }
+    }
+
+    // Relative Mock Data Seeder
+    function seedDemoDataOnFirstRun() {
+      if (localStorage.getItem(STORAGE_KEY)) return;
+
+      const today = new Date();
+      function getOffsetDateStr(offsetDays) {
+        const d = new Date(today);
+        d.setDate(d.getDate() + offsetDays);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      const mockData = [
+        {
+          id: 'p-seed-1',
+          fileNumber: '1001',
+          fullName: 'خالد بن محمد العتيبي',
+          mobileNumber: '0501234567',
+          notes: 'يعاني من حساسية البنسلين. يرجى المتابعة لتقويم الأسنان السفلي.',
+          status: 'منتظم',
+          lastVisit: getOffsetDateStr(-14),
+          nextVisit: getOffsetDateStr(14),
+          visits: [
+            {
+              id: 'v-s1-1',
+              visitDate: getOffsetDateStr(-42),
+              nextVisitDate: getOffsetDateStr(-14),
+              weekday: getArabicWeekday(getOffsetDateStr(-42))
+            },
+            {
+              id: 'v-s1-2',
+              visitDate: getOffsetDateStr(-14),
+              nextVisitDate: getOffsetDateStr(14),
+              weekday: getArabicWeekday(getOffsetDateStr(-14))
+            }
+          ]
+        },
+        {
+          id: 'p-seed-2',
+          fileNumber: '1002',
+          fullName: 'سارة عبد الله الشمري',
+          mobileNumber: '0559876543',
+          notes: 'مرحلة زراعة الجزء الأيمن - تنظيف لثة وجلسة فحص أوتار التاج.',
+          status: 'أكد الموعد',
+          lastVisit: getOffsetDateStr(-27),
+          nextVisit: getOffsetDateStr(1), // Tomorrow appointment
+          visits: [
+            {
+              id: 'v-s2-1',
+              visitDate: getOffsetDateStr(-27),
+              nextVisitDate: getOffsetDateStr(1),
+              weekday: getArabicWeekday(getOffsetDateStr(-27))
+            }
+          ]
+        },
+        {
+          id: 'p-seed-3',
+          fileNumber: '1003',
+          fullName: 'عمر سليمان الغامدي',
+          mobileNumber: '0561122334',
+          notes: 'متابع لسحب عصب الأضراس العلوية. مريض سكر.',
+          status: 'لم يرد',
+          lastVisit: getOffsetDateStr(-38),
+          nextVisit: getOffsetDateStr(-10), // Overdue appointment
+          visits: [
+            {
+              id: 'v-s3-1',
+              visitDate: getOffsetDateStr(-38),
+              nextVisitDate: getOffsetDateStr(-10),
+              weekday: getArabicWeekday(getOffsetDateStr(-38))
+            }
+          ]
+        },
+        {
+          id: 'p-seed-4',
+          fileNumber: '1004',
+          fullName: 'نورة عبد العزيز البقمي',
+          mobileNumber: '0543210987',
+          notes: 'علاج تبييض ليزر منزلي ومتابعة قوالب التركيب.',
+          status: 'أجل الموعد',
+          lastVisit: getOffsetDateStr(-26),
+          nextVisit: getOffsetDateStr(2), // In 2 days
+          visits: [
+            {
+              id: 'v-s4-1',
+              visitDate: getOffsetDateStr(-26),
+              nextVisitDate: getOffsetDateStr(2),
+              weekday: getArabicWeekday(getOffsetDateStr(-26))
+            }
+          ]
+        },
+        {
+          id: 'p-seed-5',
+          fileNumber: '1005',
+          fullName: 'فيصل سليمان الحارثي',
+          mobileNumber: '0534567890',
+          notes: 'متوقف مؤقتاً بسبب السفر الخارجي للإجازة.',
+          status: 'متوقف',
+          lastVisit: getOffsetDateStr(-40),
+          nextVisit: getOffsetDateStr(-12),
+          visits: [
+            {
+              id: 'v-s5-1',
+              visitDate: getOffsetDateStr(-40),
+              nextVisitDate: getOffsetDateStr(-12),
+              weekday: getArabicWeekday(getOffsetDateStr(-40))
+            }
+          ]
+        },
+        {
+          id: 'p-seed-6',
+          fileNumber: '1006',
+          fullName: 'فهد رائد الحربي',
+          mobileNumber: '0590001112',
+          notes: 'علاج عصب الأسنان الضاحكة العلوية.',
+          status: 'منتظم',
+          lastVisit: getOffsetDateStr(-25),
+          nextVisit: getOffsetDateStr(3), // In 3 days
+          visits: [
+            {
+              id: 'v-s6-1',
+              visitDate: getOffsetDateStr(-25),
+              nextVisitDate: getOffsetDateStr(3),
+              weekday: getArabicWeekday(getOffsetDateStr(-25))
+            }
+          ]
+        },
+        {
+          id: 'p-seed-7',
+          fileNumber: '1007',
+          fullName: 'مشعل عبد الماجد السديري',
+          mobileNumber: '0505556667',
+          notes: 'حضر عيادة التجميل لتنظيف الأسنان وتبييض الأسنان الاحترافي اليوم.',
+          status: 'منتظم',
+          lastVisit: getOffsetDateStr(0), // Attended today (attended current month)
+          nextVisit: getOffsetDateStr(28),
+          visits: [
+            {
+              id: 'v-s7-1',
+              visitDate: getOffsetDateStr(0),
+              nextVisitDate: getOffsetDateStr(28),
+              weekday: getArabicWeekday(getOffsetDateStr(0))
+            }
+          ]
+        }
+      ];
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(mockData));
+    }
+  </script>
+</body>
+</html>
